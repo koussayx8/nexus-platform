@@ -32,9 +32,10 @@ alertmanager:
           - bot_token_file: /etc/alertmanager/secrets/alertmanager-telegram/token
             # Alertmanager >= 0.31.0 and Prometheus Operator >= 0.90.0; exclusive with chat_id.
             chat_id_file: /etc/alertmanager/secrets/alertmanager-telegram/chat_id
-            # Asks for plain text, but the Prometheus Operator (v0.91.0) drops the empty string when it
-            # rewrites the config, so Alertmanager applies its default, HTML, and escapes every label
-            # and annotation (ADR-040 "Alertmanager route enabled").
+            # Effective mode: HTML, accepted by the owner on 2026-11-30 (ADR-040 "Alertmanager route
+            # enabled"). The empty string is a no-op: the Prometheus Operator (v0.91.0) drops it when it
+            # rewrites the config, and Alertmanager applies its default, HTML, escaping every label and
+            # annotation. Decision 11's plain text is the bot's rule, not these messages'.
             parse_mode: ''
             disable_notifications: false
             send_resolved: true
