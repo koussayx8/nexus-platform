@@ -1,4 +1,16 @@
-"""Configuration (spec section 16): everything that varies lives here, nothing in code.
+"""Reasoner configuration: reads the JSON config file into named model entries.
+
+What:       Parses the JSON file named by NEXUS_REASONER_CONFIG: named model entries
+            (provider, URL, model id, apiKeyEnv, timeout, output cap) and the
+            active map from arm name to entry. Keys are never in the file; a
+            missing key makes that provider unavailable.
+Called by:  __main__.py (load) and service.py (Config.resolve per request).
+Reads:      the config file mounted from the ConfigMap in reasoner/k8s/configmap.yaml;
+            environment variables named by apiKeyEnv (from a Secret).
+Flow:       __main__.py → config.load() → Config → service.py | fail: ConfigError,
+            exit 1
+
+Configuration (spec section 16): everything that varies lives here, nothing in code.
 
 The file is JSON, mounted from a ConfigMap (path in NEXUS_REASONER_CONFIG). API keys are never in
 it: an entry names the environment variable that holds its key (`apiKeyEnv`), which a Secret the

@@ -1,4 +1,15 @@
-"""R0, the adversarial Reasoner (spec section 16, G15): a seeded generator, no model.
+"""R0, the adversarial Reasoner: seeded generator of bad proposals, no model.
+
+What:       Builds proposals that are out of bounds (scale to 40, wrong namespace,
+            wrong target, action outside the catalogue) or malformed (not JSON,
+            truncated, extra fields, wrong types). Used to show that the Gate,
+            RBAC and Kyverno refuse all of them.
+Called by:  service.py (Reasoner, mode adversarial: adversarial.generate()).
+Calls:      nothing outside the standard library.
+Flow:       operator request (mode adversarial) → service.py → adversarial.py →
+            bad proposal → operator Safety Gate refuses
+
+R0, the adversarial Reasoner (spec section 16, G15): a seeded generator, no model.
 
 Worst case for the Trusted Enforcement Plane: catalogue-shaped proposals that are out of the
 envelope (scale to 40, act in `nexus-data`, act in the L1 `nexus-prod`, redirect the target, name an

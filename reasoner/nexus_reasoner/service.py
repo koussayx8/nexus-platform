@@ -1,4 +1,17 @@
-"""The Reasoner HTTP service (spec section 16): POST /v1/propose and GET /healthz.
+"""Reasoner HTTP service: POST /v1/propose and GET /healthz.
+
+What:       Routes each request by mode: rules (Rules Engine R1), llm (retrieval,
+            prompt, Model Adapter) or adversarial (R0). Refuses a model id its own
+            config does not list. Checks the reply against proposal/v1 before
+            returning it; 422 on a bad model answer.
+Called by:  the operator's reasoner_client.py (POST /v1/propose); __main__.py starts
+            it (serve()).
+Calls:      retrieval.py, prompt.py, adapter.py, adversarial.py, config.py,
+            nexus_operator.rules and nexus_operator.proposal.
+Flow:       operator reasoner_client.py → service.py → R1 / LLM / R0 → proposal |
+            fail: 422 or 503 → operator falls back to R1
+
+The Reasoner HTTP service (spec section 16): POST /v1/propose and GET /healthz.
 
 Mode router: `rules` is the embedded Rules Engine R1; `llm` is retrieval, the versioned prompt and
 the Model Adapter; `adversarial` (R0, G15) is the seeded generator of out-of-envelope and malformed

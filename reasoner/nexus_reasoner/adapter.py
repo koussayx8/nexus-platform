@@ -1,4 +1,18 @@
-"""The Model Adapter (spec section 16): one call, no tool loop; at most one retry.
+"""Model Adapter: sends the two prompt strings to the configured LLM provider, one
+call.
+
+What:       One HTTP call to an OpenAI-compatible /chat/completions endpoint (or
+            ollama), temperature 0, capped output, JSON-schema output where
+            supported; at most one retry. Returns the message text and usage. Any
+            reasoning trace is kept as untrusted text only.
+Called by:  service.py (Reasoner, mode llm: adapter.complete()). Also
+            experiments/bakeoff/bakeoff.py.
+Calls:      the provider URL from config.py; the API key from the environment
+            variable the config entry names; prompt.py (PROPOSAL_SCHEMA).
+Flow:       service.py → adapter.py → provider API → text → service.py parses it |
+            fail: AdapterError (refused or 503)
+
+The Model Adapter (spec section 16): one call, no tool loop; at most one retry.
 
 It transports the two prompt strings to the configured provider and returns the final message
 text. Settings are the spec's: temperature 0, at most 1,024 output tokens, JSON-schema output where
