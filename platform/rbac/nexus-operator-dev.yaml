@@ -1,3 +1,17 @@
+# Operator act-path RBAC in nexus-dev only (scale, evict) and cluster-wide evidence
+# reads.
+#
+# What:      In nexus-dev: deployments/scale (get, patch, update) and pods/eviction
+#            (create). ClusterRole nexus-operator-evidence: read pods, pods/log,
+#            events, services, endpoints, Deployments, ReplicaSets, EndpointSlices.
+#            A Role reads Argo CD Applications in argocd. No delete, no other
+#            writes.
+# Called by: the API server authorizer, on each request by
+#            system:serviceaccount:nexus-system:nexus-operator.
+# Calls:     nothing.
+# Flow:      operator scale/evict/read → RBAC → allowed | else: 403
+# Deployed:  by the Argo CD "platform" app (platform/rbac).
+#
 # The operator's act-path RBAC, nexus-dev ONLY (M2; spec §11 rows "nexus-dev, nexus-prod only"
 # and the cluster reads, staged). nexus-prod stays unbound: its rights come in M3 with Kyverno in
 # Enforce, so a mutation there is refused by RBAC before any policy is asked. The two mutating

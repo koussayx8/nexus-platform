@@ -1,3 +1,13 @@
+# ServiceMonitor: Prometheus scrapes sample-api /metrics in nexus-dev and nexus-prod.
+#
+# What:      Selects the sample-api Services in nexus-dev and nexus-prod and scrapes
+#            port http, path /metrics.
+# Called by: the Prometheus Operator, which turns it into Prometheus scrape config.
+# Calls:     nothing.
+# Flow:      sample-api /metrics → Prometheus → nexus-detection rules → alerts
+# Deployed:  by the Argo CD "observability" app (platform/observability/config →
+#            ../monitors).
+#
 apiVersion: monitoring.coreos.com/v1
 kind: ServiceMonitor
 metadata:

@@ -1,3 +1,15 @@
+# Grafana datasource ConfigMap for the Flight Recorder PostgreSQL (read only).
+#
+# What:      A labelled ConfigMap the Grafana sidecar loads as a PostgreSQL
+#            datasource, user nexus_reader (SELECT only). The password comes from
+#            the env var FR_READER_PASSWORD, so no credential is in Git.
+# Called by: the Grafana datasource sidecar in monitoring.
+# Reads:     Secret monitoring/flight-recorder-reader (through Grafana's env;
+#            created by scripts/flight-recorder-secrets.sh).
+# Flow:      this ConfigMap → Grafana sidecar → Grafana → Flight Recorder DB:5432
+# Deployed:  by the Argo CD "observability" app (platform/observability/config →
+#            ../datasources).
+#
 # The Flight Recorder datasource for Grafana (spec §14, §3 Display; ADR-031). The Grafana sidecar
 # provisions it from this labelled ConfigMap. Read-only: the role nexus_reader can only SELECT.
 # The password reaches Grafana as the env var FR_READER_PASSWORD from the Secret

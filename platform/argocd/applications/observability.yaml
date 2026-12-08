@@ -1,3 +1,16 @@
+# Argo CD Application "observability": kube-prometheus-stack plus the NEXUS alert
+# rules and monitors.
+#
+# What:      Three sources: the kube-prometheus-stack chart 86.2.2 with the two
+#            values files from Git, this repository as $values, and
+#            platform/observability/config (ServiceMonitors, PrometheusRules,
+#            dashboards, datasource). Target namespace monitoring.
+# Called by: the Argo CD application controller (child of the root Application).
+# Calls:     prometheus-community Helm repo, this repository (main).
+# Flow:      Git main → this Application → Prometheus, Alertmanager, Grafana in
+#            monitoring
+# Deployed:  by the Argo CD "root" app (platform/argocd/root.yaml).
+#
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:

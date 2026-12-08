@@ -1,3 +1,17 @@
+# PrometheusRule nexus-detection: Z-score recording rules and the four NEXUS anomaly
+# alerts.
+#
+# What:      Per namespace (nexus-dev, nexus-prod) it records CPU, p95 latency,
+#            in-flight, 5xx ratio and request rate with 15 min baselines and
+#            Z-scores, and fires NexusLatencyAnomaly, NexusCpuAnomaly,
+#            NexusErrorRateAnomaly and NexusTrafficAnomaly with a nexus_target label.
+# Called by: Prometheus (loaded by the Prometheus Operator), evaluated every rule
+#            interval.
+# Reads:     sample-api and cAdvisor metrics in Prometheus.
+# Flow:      metrics → this rule → Alertmanager → operator poller.py → Incident
+# Deployed:  by the Argo CD "observability" app (platform/observability/config →
+#            ../alerts).
+#
 # NEXUS detection (spec §3, §25; ADR-024): Z-score recording rules and the four anomaly alerts.
 # Replaces the interim SampleAPIHighErrorRate. Shared by NEXUS and the static baseline, so both
 # arms see identical alerts.

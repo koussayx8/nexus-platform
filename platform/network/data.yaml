@@ -1,3 +1,12 @@
+# NetworkPolicies for nexus-data: default deny, then sample-api to the database.
+#
+# What:      Blocks all traffic in nexus-data except TCP 5432 into dependency-db
+#            from the sample-api pods in nexus-dev and nexus-prod.
+# Called by: the cluster's NetworkPolicy enforcement (k3s), on each connection.
+# Calls:     nothing.
+# Flow:      sample-api → dependency-db:5432 → allowed | any other: dropped
+# Deployed:  by the Argo CD "platform" app (platform/m3-live → ../network).
+#
 # NetworkPolicies for nexus-data (spec §18, ADR-033). Dependency DB.
 ---
 # Starting point for every NEXUS namespace: nothing in, nothing out until a policy below allows it.

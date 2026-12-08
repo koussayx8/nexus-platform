@@ -1,3 +1,16 @@
+# Operator base RBAC: create, read and status-patch Incidents; read namespaces and two
+# ConfigMaps.
+#
+# What:      Role in nexus-system: Incidents get/list/watch/create, incidents/status
+#            get/patch/update, get on ConfigMaps nexus-killswitch and
+#            nexus-operator-config (by name). ClusterRole: read namespaces. Nothing
+#            else.
+# Called by: the API server authorizer, on each request by
+#            system:serviceaccount:nexus-system:nexus-operator.
+# Calls:     nothing.
+# Flow:      operator request → RBAC → allowed | else: 403
+# Deployed:  by the Argo CD "platform" app (platform/rbac).
+#
 # The staged §11 RBAC of the nexus-operator ServiceAccount (M1b-8; ADR-023, ADR-025): only the
 # spec §11 rows M1b uses. Incidents: create (Alert Poller), status (Incident Reconciler), reads.
 # Not granted until M2: the other §11 reads (pods, logs, events, services, endpoints,

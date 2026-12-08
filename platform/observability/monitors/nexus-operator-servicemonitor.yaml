@@ -1,3 +1,13 @@
+# ServiceMonitor: Prometheus scrapes the NEXUS Operator's /metrics (port 9102).
+#
+# What:      Tells the Prometheus Operator to scrape the operator's metrics Service
+#            in nexus-system (nexus_operator_* series from metrics.py).
+# Called by: the Prometheus Operator, which turns it into Prometheus scrape config.
+# Calls:     nothing.
+# Flow:      operator /metrics → Prometheus scrape → dashboards, export
+# Deployed:  by the Argo CD "observability" app (platform/observability/config →
+#            ../monitors).
+#
 # Scrapes the NEXUS Operator's /metrics (G3, ADR-034). Names are nexus_operator_*; see
 # operator/nexus_operator/metrics.py. The NetworkPolicy operator-ingress allows Prometheus to 9102.
 apiVersion: monitoring.coreos.com/v1

@@ -1,3 +1,17 @@
+# Argo CD AppProject "nexus": the repos and namespaces NEXUS Applications may deploy
+# to.
+#
+# What:      Limits every NEXUS Application to this repository (and the pinned Helm
+#            charts) and to the ten listed namespaces (argocd, kyverno, monitoring,
+#            nexus-system, nexus-reasoner, nexus-dev, nexus-prod, nexus-data,
+#            nexus-load, nexus-bot).
+# Called by: the Argo CD application controller, on each sync of an Application in
+#            project nexus.
+# Calls:     nothing.
+# Flow:      Application sync → AppProject check → allowed | refused
+# Deployed:  first by scripts/bootstrap.sh (kubectl apply), then kept by the Argo CD
+#            "platform" app (platform/kustomization.yaml).
+#
 apiVersion: argoproj.io/v1alpha1
 kind: AppProject
 metadata:

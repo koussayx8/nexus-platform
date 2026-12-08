@@ -1,3 +1,14 @@
+# NetworkPolicies for nexus-reasoner: only the operator gets in; out only DNS and
+# HTTPS.
+#
+# What:      The Reasoner accepts TCP 8080 only from the operator pod in
+#            nexus-system; it may reach DNS and public HTTPS on 443 (the LLM
+#            provider).
+# Called by: the cluster's NetworkPolicy enforcement (k3s), on each connection.
+# Calls:     nothing.
+# Flow:      operator → reasoner:8080 → provider:443 | any other: dropped
+# Deployed:  by the Argo CD "platform" app (platform/m3-live → ../network).
+#
 # NetworkPolicies for nexus-reasoner (spec §18, ADR-033). N1-N4, N6.
 # Labels assumed for the Reasoner (M4): app.kubernetes.io/name: nexus-reasoner.
 ---

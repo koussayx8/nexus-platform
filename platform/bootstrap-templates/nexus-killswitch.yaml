@@ -1,3 +1,13 @@
+# Template of ConfigMap nexus-killswitch, the kill switch (data.state).
+#
+# What:      Creates nexus-system/nexus-killswitch. Kyverno K4 and the operator allow
+#            NEXUS mutations only while data.state is "active".
+# Called by: scripts/bootstrap.sh (step g, create-only, kubectl apply). Changed later
+#            only by the cluster admin.
+# Calls:     nothing.
+# Flow:      bootstrap.sh → ConfigMap → read by K4, operator killswitch.py, bot
+# Deployed:  not by Argo CD (so a sync can never undo an emergency stop).
+#
 # The Kill Switch (spec §11 K4, §12). Applied directly by bootstrap.sh, never by ArgoCD
 # (spec line 924): reconciliation must never be able to undo an emergency stop. A missing
 # ConfigMap is treated as halted; only the Cluster Admin changes `state`.

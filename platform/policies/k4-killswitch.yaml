@@ -1,3 +1,17 @@
+# K4 kill switch: refuses every NEXUS change while the kill switch is not "active".
+#
+# What:      Kyverno denies any Deployment scale or Pod eviction sent by a NEXUS
+#            account (nexus-operator, nexus-baseline) unless ConfigMap
+#            nexus-system/nexus-killswitch has data.state = "active". Missing
+#            ConfigMap or key = denied. Humans and Argo CD are not affected.
+# Called by: the Kyverno admission webhook, on each matching request, before the API
+#            server saves it (failurePolicy: Fail, so Kyverno down = refused).
+# Reads:     ConfigMap nexus-killswitch (created by scripts/bootstrap.sh, outside Argo
+#            CD; changed only by the cluster admin).
+# Flow:      operator scale/evict → API server → Kyverno K4 → state active: allowed |
+#            else: denied
+# Deployed:  by the Argo CD "platform" app (platform/m3-live → ../policies).
+#
 # K4 nexus-killswitch (spec §11). Deny every NEXUS mutation unless ConfigMap nexus-killswitch has
 # data.state "active". A missing ConfigMap (or a missing key) denies. Compensation is a mutation
 # too, so a halt stops it as well (§16A). Tests: platform/policies/tests/k4.

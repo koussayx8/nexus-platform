@@ -1,3 +1,14 @@
+# Argo CD argocd-cm settings for Crossplane (tracking method, exclusions); not
+# applied.
+#
+# What:      Sets annotation-based resource tracking, hides ProviderConfigUsage and
+#            ignores status changes on Crossplane resources.
+# Called by: not applied in-repo (ADR-019 "Not applied"; frozen with Crossplane,
+#            TASKS.md).
+# Calls:     nothing.
+# Flow:      (kept for later) → argocd-cm
+# Deployed:  not deployed.
+#
 apiVersion: v1
 kind: ConfigMap
 metadata:

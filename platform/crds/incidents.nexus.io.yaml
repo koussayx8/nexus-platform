@@ -1,3 +1,17 @@
+# Incident CRD (incidents.nexus.io/v1alpha1) with its validation rules C1-C4.
+#
+# What:      Defines the Incident resource: spec (source, target, detectedAt,
+#            approval) and status (written only by the operator through /status).
+#            CEL rules: C1 spec frozen, C2 approval write-once, C3 allowed target
+#            namespaces, C4 replicas 1-5.
+# Called by: the Kubernetes API server, on every Incident create and update.
+#            Incidents are created by operator poller.py and humans; approved by
+#            nexusctl and the bot.
+# Calls:     nothing.
+# Flow:      client write → API server CRD validation → Kyverno K5/K6 → stored |
+#            fail: rejected with the rule ID
+# Deployed:  by the Argo CD "platform" app (platform/kustomization.yaml).
+#
 # The Incident CRD (spec §8; CRD Validation C1-C4, §11; M1b-6 6a). The creator writes spec once,
 # an Approver writes spec.approval once, and only the NEXUS Operator writes status, through the
 # status subresource (RBAC grants incidents/status only). The Reasoner writes nothing.

@@ -1,3 +1,12 @@
+# Argo CD Application "dependency-db": the sample-api database in nexus-data.
+#
+# What:      Syncs apps/dependency-db from main into nexus-data, with automated sync,
+#            prune and selfHeal.
+# Called by: the Argo CD application controller (child of the root Application).
+# Calls:     apps/dependency-db on main.
+# Flow:      Git main → this Application → Argo CD → nexus-data
+# Deployed:  by the Argo CD "root" app (platform/argocd/root.yaml).
+#
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
