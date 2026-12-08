@@ -30,6 +30,7 @@ WORKDIR /app
 COPY nexus_operator/ nexus_operator/
 USER 10001:10001
 EXPOSE 8080
-# Liveness only (Kopf's probe endpoint); metrics arrive in M2.
+# Port 8080: liveness (Kopf's probe endpoint). /metrics is served on metricsPort (default 9102)
+# by nexus_operator/metrics.py (added in M2).
 ENTRYPOINT ["kopf", "run", "--standalone", "--namespace", "nexus-system", \
             "--liveness=http://0.0.0.0:8080/healthz", "-m", "nexus_operator.main"]

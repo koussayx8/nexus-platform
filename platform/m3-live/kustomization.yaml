@@ -1,13 +1,17 @@
-# NOT DEPLOYED. M3 enforcement, held back on purpose: Kyverno K1-K6, verifyImages (Audit), the
-# approval-path RBAC, the operator's nexus-prod Scale/Eviction grants and NetworkPolicies N1-N6
-# (ADR-033, G8). Nothing the cluster syncs references this
-# directory: platform/kustomization.yaml does not list it and no Argo CD Application points here.
-# repo-checks still builds it and kubeconform validates it, and CI runs the kyverno and offline tests.
+# M3 enforcement bundle: Kyverno policies, approval RBAC, nexus-prod grants, NetworkPolicies.
 #
-# The M3-live PR switches everything on with ONE line, in platform/kustomization.yaml:
-#   resources:
-#     - m3-live
-# (merge that PR to main only after the live checks in platform/policies/README.md pass).
+# What:      Ships Kyverno K1-K6, verifyImages in Audit, the approval-path RBAC
+#            (../policies), the NetworkPolicies N1-N6 (../network) and the operator's
+#            nexus-prod Scale/Eviction grants (nexus-operator-prod.yaml). ADR-033, G8.
+# Called by: kustomize, when Argo CD builds path platform for the "platform" app
+#            (platform/kustomization.yaml lists m3-live); repo-checks builds it and
+#            kubeconform validates it; CI runs the kyverno and offline tests.
+# Calls:     ../policies, ../network, nexus-operator-prod.yaml.
+# Flow:      Git main → platform app → platform/kustomization.yaml → m3-live →
+#            Kyverno policies, RBAC, NetworkPolicies in the cluster
+# Deployed:  by the Argo CD "platform" app via platform/kustomization.yaml.
+#
+# History: held back until the M3 live checks passed; now listed (commit f4576ca).
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
