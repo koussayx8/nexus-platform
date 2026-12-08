@@ -1,4 +1,13 @@
-"""The pull request title and body (ADR-041 "Pull request title and body").
+"""Builds the revert pull request title and body from checked fields only.
+
+What:       Uses enums, numbers, hashes, names and times; the original commit
+            subject is sanitised, stripped of @ # and backticks, cut to 72 chars
+            and put in a code span. No Reasoner free text is used.
+Called by:  service.py (title, body).
+Calls:      nexusctl.render.sanitize, revert.py (Prepared), trigger.py (Request).
+Flow:       service.py → template.py → title + body → github.py create_pull
+
+The pull request title and body (ADR-041 "Pull request title and body").
 
 Every field is an enum, a number, a hash, a CRD-validated name or a timestamp, except the original
 commit subject, which is repository content: sanitised, stripped of @, # and backticks, cut at 72

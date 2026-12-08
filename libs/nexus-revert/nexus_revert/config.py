@@ -1,4 +1,16 @@
-"""Configuration: a YAML file (the bot's ConfigMap, in Git) and the GitHub token file (a Secret).
+"""C8 configuration: revert.yaml (bot ConfigMap) and the GitHub token file (Secret).
+
+What:       Parses the upstream, machine account and fork, the static map from
+            namespace to branch and overlay, fetch depth, max commit age, poll
+            interval and catch-up window, and reads the token from a file. The token
+            never appears in logs, errors or repr.
+Called by:  bot/nexus_bot/main.py (c8_service: load()), main.py.
+Reads:      /etc/nexus-bot/revert.yaml (bot/k8s/configmap.yaml) and
+            /var/run/secrets/nexus-bot/github/token (scripts/nexus-bot-secrets.sh).
+Flow:       bot start → config.load() → Config → service.py | fail: ConfigError,
+            C8 off
+
+Configuration: a YAML file (the bot's ConfigMap, in Git) and the GitHub token file (a Secret).
 
 The branch map is static (ADR-041 decision 5). The token is read from a file and never appears in
 a log line, an error message or `repr`.

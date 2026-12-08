@@ -1,4 +1,14 @@
-"""Approval pinning (spec §16A "What you see is what you approve"; §11 K5).
+"""Builds the spec.approval patch, pinned to the action, parameters and hash shown.
+
+What:       Pure functions: parse a TTL, check the Incident can be decided
+            (AwaitingApproval, no decision), check the proposal hash did not
+            change, and build the approval with an expiry (K5 caps it at 15 min).
+Called by:  nexusctl commands/approvals.py and app.py; bot/nexus_bot/decide.py.
+Calls:      models.py, errors.py.
+Flow:       approve / press → approval.build_approval() → patch → API server → K5
+            | fail: StaleProposal, WrongPhase
+
+Approval pinning (spec §16A "What you see is what you approve"; §11 K5).
 
 Pure functions: no I/O, an injectable clock. The approval written pins exactly the action,
 parameters and proposal hash the Approver was shown, with an expiry K5 bounds at 15 minutes.

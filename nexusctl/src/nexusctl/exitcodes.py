@@ -1,4 +1,12 @@
-"""One meaning per exit code across every command (spec §16A)."""
+"""nexusctl exit codes: one meaning per number, shared by every command.
+
+What:       Constants 0-9: ok, error, denied, not found, stale, wrong phase,
+            degraded, conflict, mismatch, unreachable.
+Called by:  commands/approvals.py, commands/incidents.py, app.py.
+Calls:      nothing.
+Flow:       command result → exitcodes.py value → process exit code
+
+One meaning per exit code across every command (spec §16A)."""
 
 OK = 0
 ERROR = 1

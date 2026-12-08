@@ -1,4 +1,16 @@
-"""Access to Incident custom resources: a small protocol, and the Kubernetes implementation.
+"""Reads and patches Incident CRs with the caller's own kubeconfig.
+
+What:       IncidentApi is the protocol (get, list, patch_approval);
+            KubeIncidentApi implements it with the official Kubernetes client, can
+            add impersonation headers, maps API errors to errors.py, and returns
+            the Audit-Id.
+Called by:  nexusctl app.py and commands/*.py; bot/nexus_bot/kube.py.
+Calls:      the Kubernetes API server (incidents.nexus.io in nexus-system),
+            models.py, errors.py.
+Flow:       nexusctl / bot → incidents.py → API server → RBAC / Kyverno | fail:
+            Denied, NotFound, Conflict, Unreachable
+
+Access to Incident custom resources: a small protocol, and the Kubernetes implementation.
 
 `IncidentApi` is what nexusctl's commands depend on, so tests use a fake. `KubeIncidentApi` uses
 the official Kubernetes client with the human's kubeconfig; it has no ServiceAccount and never

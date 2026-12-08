@@ -1,4 +1,16 @@
-"""The C8 loop: find the Incidents that ask for a revert, prepare, push, open, then watch.
+"""C8 loop: finds Incidents that ask for a revert, prepares, pushes, opens the PR,
+then watches.
+
+What:       Each tick lists Incidents, picks Escalated ones with recommendation
+            git_revert (trigger.py), tries each once per process, opens the pull
+            request with the fixed template, and hands it to the merge watcher.
+Called by:  bot/nexus_bot/main.py (c8 loop thread: Service.tick) and main.py.
+Calls:      trigger.py, revert.py, template.py, github.py, prwatch.py, gitcmd.py,
+            an IncidentReader (Kubernetes reads).
+Flow:       Incident Escalated + git_revert → service.py → revert.py → github.py
+            create_pull → prwatch.py | fail: refusal notice
+
+The C8 loop: find the Incidents that ask for a revert, prepare, push, open, then watch.
 
 One attempt per Incident per process. Across a restart, check 6 (an open revert pull request on
 the branch, or the working branch in the fork) stops a second pull request, and Incidents that

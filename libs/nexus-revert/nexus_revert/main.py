@@ -1,4 +1,16 @@
-"""Run C8 on its own, log-only (ADR-041 Block 6 checklist step 1: before the bot core, the bot pod
+"""Runs C8 alone in log-only mode (no chat), as a standalone process.
+
+What:       Loads the config, builds Git, GitHub and an in-cluster Incident reader
+            (bot ServiceAccount, read only), then calls Service.tick in a loop and
+            logs each notice.
+Called by:  the nexus-revert console script (libs/nexus-revert/pyproject.toml →
+            nexus_revert.main:main), run by hand. The bot image does not use it; bot
+            main.py builds the Service itself.
+Calls:      config.py, gitcmd.py, github.py, service.py, the Kubernetes API (list
+            Incidents in nexus-system).
+Flow:       human runs nexus-revert → main.py → service.py loop → log lines
+
+Run C8 on its own, log-only (ADR-041 Block 6 checklist step 1: before the bot core, the bot pod
 watches Incidents, opens the pull request and writes to its log). After #252 merges, the bot's
 main loop calls Service.tick and routes `notify` to the chat as well."""
 
