@@ -14,7 +14,7 @@ resources:
 # A digest bump is a commit.
 images:
   - name: ghcr.io/koussayx8/nexus-platform/sample-api
-    digest: sha256:2de0e02520e64613bf9c8a2dd7ce6bebb350ff7634b8210b2b85f505d7620251
+    digest: sha256:8111fee0f0e4deb565aed11e9260e4ddbb8f0c881460c0c71d2a0383b3b5a621
 
 # The DB role for this environment (ADR-020, change 3); the rest of the DB env is in the base.
 patches:
