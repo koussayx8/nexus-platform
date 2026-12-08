@@ -39,7 +39,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: reasoner
-          image: ghcr.io/koussayx8/nexus-platform/nexus-reasoner@sha256:7d216d96c9128dd7e30e3789989716938f533317adbe1b53a86aa843246e386c
+          image: ghcr.io/koussayx8/nexus-platform/nexus-reasoner@sha256:fa8048fd3e4b2d05269f2094c5147a09bc4eaf4069df06ad3b4114a76956a398
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
