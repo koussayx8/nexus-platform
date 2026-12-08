@@ -1,4 +1,13 @@
 #!/usr/bin/env bash
+# Exports one Flight Recorder table for a time window, as CSV or JSON lines.
+#
+# What:      Runs one SELECT on actions, proposals or gate_decisions for
+#            [since, until) as nexus_reader (SELECT only) and prints it to stdout.
+# Called by: the owner, by hand: bash scripts/fr-export.sh <table> <since> <until>
+#            [--jsonl]. Its --jsonl output feeds scripts/audit-join.py.
+# Calls:     kubectl exec into flight-recorder-db-0, psql.
+# Flow:      owner → fr-export.sh → psql in the DB pod → CSV / JSONL on stdout
+#
 # fr-export.sh — export one Flight Recorder table for a time window. The owner runs it.
 #
 #   bash scripts/fr-export.sh <actions|proposals|gate_decisions> <since> <until> [--jsonl] > out.csv

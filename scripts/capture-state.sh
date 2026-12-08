@@ -1,4 +1,17 @@
 #!/usr/bin/env bash
+# Read-only snapshot of the repository and the cluster, one file per check.
+#
+# What:      Runs read-only git, kubectl, helm and HTTP checks and writes the
+#            results to docs/state/<UTC timestamp>/ with INDEX.txt,
+#            SUDO-REQUIRED.txt and LEAK-CHECK.txt. Never reads Secret data;
+#            findings never fail the run.
+# Called by: a human, by hand. Shares scripts/lib/readonly.sh with verify-state.sh.
+# Calls:     git (read-only), kubectl get/describe/logs/auth can-i, one
+#            port-forward to sample-api /metrics, helm list/status,
+#            scripts/lib/readonly.sh.
+# Writes:    docs/state/<timestamp>/*.
+# Flow:      human → capture-state.sh → docs/state/<timestamp>/
+#
 # capture-state.sh — read-only snapshot of the NEXUS repository and cluster.
 #
 # Spec §25 (operational tooling), milestone M0-1. Writes one file per check into

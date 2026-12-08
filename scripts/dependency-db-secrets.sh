@@ -1,4 +1,15 @@
 #!/usr/bin/env bash
+# Creates the three Dependency DB Secrets from local files (mutation script).
+#
+# What:      Generates or reuses the password files in ~/.nexus/ and creates each
+#            Secret only if absent (kubectl create --from-file). Prints Secret names
+#            and "exists" or "created", never a value.
+# Called by: scripts/bootstrap.sh (step f2), or the owner by hand.
+# Calls:     kubectl get/create secret.
+# Reads:     ~/.nexus/dependency-db-* (created here if missing).
+# Flow:      bootstrap.sh → dependency-db-secrets.sh → Secrets in nexus-data,
+#            nexus-dev, nexus-prod
+#
 # dependency-db-secrets.sh — create the three Dependency DB Secrets (ADR-020, "Secret contract").
 #
 # A mutation script, like bootstrap.sh, which calls it after step f: it does not source

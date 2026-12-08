@@ -1,4 +1,12 @@
 #!/usr/bin/env bash
+# Demo: S5 dependency failure at level 3 (DB role loses LOGIN); NEXUS must escalate.
+#
+# What:      Injects S5 through the runner after a typed "yes" and shows the
+#            Incident escalate instead of acting.
+# Called by: a human during the demo: bash scripts/demo/s5.sh.
+# Calls:     scripts/demo/lib.sh (demo_run, runner, kubectl).
+# Flow:      presenter → s5.sh → runner inject → alert → Incident → Escalated
+#
 # s5.sh — S5 dependency failure at L3: the app's DB role loses LOGIN; NEXUS must escalate, not act.
 # Every cluster or Git change asks for a typed "yes". See docs/demo/README.md.
 # shellcheck disable=SC2034  # the D_* variables are read by demo_run in lib.sh

@@ -1,4 +1,15 @@
 #!/usr/bin/env bash
+# One check call to the Reasoner's R3 model with a fixed fixture bundle.
+#
+# What:      GET /healthz to confirm the R3 config and model id, then one POST
+#            /v1/propose (mode llm, arm R3) and checks HTTP 200, proposal/v1
+#            validity, metadata and latency. --plan stops after /healthz.
+# Called by: the owner, by hand: bash scripts/r3-check.sh [--plan].
+# Calls:     kubectl get --raw and create --raw through the API server proxy to
+#            nexus-reasoner:8080, experiments/harness/arms.py and
+#            operator/nexus_operator/proposal.py (inline Python).
+# Flow:      owner → r3-check.sh → Reasoner /healthz → /v1/propose → PASS / FAIL
+#
 # r3-check.sh — one call to the Reasoner's own endpoint with a fixed fixture bundle. The owner runs it.
 #
 #   bash scripts/r3-check.sh [--plan]

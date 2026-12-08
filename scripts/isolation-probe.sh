@@ -1,4 +1,14 @@
 #!/usr/bin/env bash
+# Live check that the Reasoner pod is isolated (no token, no RBAC, network limits).
+#
+# What:      Checks inside the Reasoner pod: no ServiceAccount token, no Kubernetes
+#            credentials in the environment, RBAC equal to an unbound identity, and
+#            TCP reachability as the NetworkPolicies allow. Writes nothing to the
+#            cluster.
+# Called by: the owner, by hand: bash scripts/isolation-probe.sh.
+# Calls:     kubectl get, kubectl auth can-i, one kubectl exec into the Reasoner pod.
+# Flow:      owner → isolation-probe.sh → checks T1, T2, R1, N → PASS / FAIL lines
+#
 # isolation-probe.sh — the Reasoner's isolation, live (Block 3 step 3; manual scenario 3). The owner
 # runs it: `bash scripts/isolation-probe.sh`. Moved into Git from the Block 3 evidence folder
 # (ADR-047), with the `* *` question quoted: it was unquoted, the shell globbed it, and that line
