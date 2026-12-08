@@ -1,4 +1,15 @@
-"""Message layouts for a phone (ADR-040 decision 11, as amended on 2026-11-22).
+"""Message layouts for a phone: push, explain, reasoning, runbooks, commit, tables.
+
+What:       Builds each message as RichText: facts K5 binds (target, action,
+            parameters, hash, level) first, then model text in a labelled
+            untrusted section, cut to fixed sizes. Also kill switch and level
+            change messages.
+Called by:  push.py, commands.py, decide.py, main.py.
+Calls:      richtext.py, payload.py, config.py (repo link defaults),
+            nexusctl.render.sanitize.
+Flow:       Incident → views.py → RichText → telegram.py
+
+Message layouts for a phone (ADR-040 decision 11, as amended on 2026-11-22).
 
 One fact per line, a short bold label before each value, a status icon in the title. Hashes and
 Incident names are shortened in pushes and lists (sha256:14f167…839f5e, inc-6695…2289); Explain

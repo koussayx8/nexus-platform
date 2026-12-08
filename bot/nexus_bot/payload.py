@@ -1,4 +1,16 @@
-"""The button payload (ADR-040 "Button payload and the press sequence").
+"""Encodes and decodes button payloads (callback_data) within Telegram's 64 bytes.
+
+What:       Press payload "<letter>:<uid key>:<hash prefix>" for Approve, Reject,
+            Explain and Note, and view payloads for pods, tables, cards, incident,
+            reasoning, runbooks and commit. decode() rejects anything that does
+            not match the fixed pattern.
+Called by:  main.py (decode, decode_view), push.py (encode), commands.py,
+            decide.py, views.py.
+Calls:      nothing.
+Flow:       push.py / views.py encode → Telegram button → press → main.py decode →
+            decide.py or commands.py
+
+The button payload (ADR-040 "Button payload and the press sequence").
 
     <letter>:<key>:<h32>     51 bytes of Telegram's 64
     letter  a = Approve, r = Reject, e = Explain, n = Note (Block 8)

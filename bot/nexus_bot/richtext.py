@@ -1,4 +1,14 @@
-"""Rich text without a parse mode (ADR-040 decision 11, as amended on 2026-11-22).
+"""Builds Telegram messages as plain text plus computed entities, with no parse mode.
+
+What:       RichText collects text and the MessageEntity list (bold, italic, code,
+            pre, link) the bot computes itself, so Telegram never parses model
+            text. Untrusted values are sanitised and defanged; lengths are counted
+            in UTF-16 units.
+Called by:  views.py, commands.py, decide.py, push.py, main.py, telegram.py.
+Calls:      nexusctl.render.sanitize, nexusctl.render.injection.
+Flow:       views.py → richtext.py → Message(text, entities) → telegram.py
+
+Rich text without a parse mode (ADR-040 decision 11, as amended on 2026-11-22).
 
 A message is plain text plus the `entities` of the Bot API (MessageEntity) that the bot computes
 itself. No `parse_mode` is ever sent, so Telegram parses nothing in the text: a `<b>`, a `*` or a

@@ -1,4 +1,15 @@
-"""Who may press (ADR-040 decision 3).
+"""Decides which Telegram updates the bot handles: allowlisted sender, private chat
+only.
+
+What:       sender_of() returns the sender only when the numeric user ID is in the
+            allowlist and the chat is that user's private chat; groups, channels,
+            bots and updates without a sender are dropped. Reads no message text.
+Called by:  main.py (Bot.handle, for every update); decide.py uses its Sender type.
+Calls:      nothing.
+Flow:       Telegram update → main.py → auth.sender_of() → allowed: handle |
+            else: dropped
+
+Who may press (ADR-040 decision 3).
 
 An update is handled only when its sender's numeric ID is allowlisted and the chat is that
 sender's private chat with the bot. Group chats, channels, bots and updates with no sender are

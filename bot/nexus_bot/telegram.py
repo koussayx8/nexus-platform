@@ -1,4 +1,13 @@
-"""The Telegram Bot API, outbound only (ADR-040 decision 2).
+"""Telegram Bot API client, outbound only (long polling, no webhook).
+
+What:       getUpdates, sendMessage, editMessageText, answerCallbackQuery and a few
+            setup calls over HTTPS. Never sends parse_mode; turns off link
+            previews. Errors never carry the URL or the token.
+Called by:  main.py (TelegramClient(...)), push.py (send_message).
+Calls:      https://api.telegram.org (the token is part of each request URL).
+Flow:       main.py / push.py → telegram.py → Telegram API | fail: TelegramError
+
+The Telegram Bot API, outbound only (ADR-040 decision 2).
 
 Long polling with `getUpdates`; no webhook, no listening socket. No `parse_mode` is ever sent, so
 Telegram interprets no Markdown or HTML; a message is plain text with the `entities` the bot

@@ -1,4 +1,16 @@
-"""Read-only commands (D21; ADR-040 decision 8). Fixed grammar, fixed namespaces, no writes:
+"""Read-only chat commands (/status, /pods, /incident, ...) and their buttons.
+
+What:       Parses a fixed command grammar and builds the reply from what a Reader
+            returns: incident lists (five per page, with filters), pods per
+            namespace, one incident's details, reasoning, runbooks and commit
+            views. Gets a Reader only, so it cannot write.
+Called by:  main.py (Bot.handle: commands.run() for a text message,
+            commands.view() for a view button).
+Calls:      kube.py (Reader), views.py, payload.py, richtext.py.
+Flow:       Telegram message → main.py → commands.py → Reader (Kubernetes reads) →
+            reply text → telegram.py
+
+Read-only commands (D21; ADR-040 decision 8). Fixed grammar, fixed namespaces, no writes:
 these functions are given a Reader only.
 
 `/pods` with no argument offers the two namespaces as buttons; `/incident` with no argument lists

@@ -1,4 +1,16 @@
-"""Cluster access, split by identity (ADR-040 decisions 4 and 5).
+"""Cluster access for the bot, split by identity: Reader (own account) and Approver.
+
+What:       KubeReader reads Incidents, the namespaces' level labels, the kill
+            switch, pods and Deployments as the bot's ServiceAccount.
+            kube_approver() returns the only writer: a merge patch of
+            spec.approval while impersonating the approver user and group.
+Called by:  main.py (builds both), commands.py and push.py (Reader only),
+            decide.py (Reader and Approver).
+Calls:      nexus_client.incidents (KubeIncidentApi) → Kubernetes API server.
+Flow:       bot module → kube.py → API server → RBAC / Kyverno K5 | fail:
+            NexusClientError
+
+Cluster access, split by identity (ADR-040 decisions 4 and 5).
 
 `Reader` is everything the bot does as its own ServiceAccount: read Incidents, two namespaces'
 level labels, the Kill Switch, pods and Deployments. `Approver` is the only write: merge-patch
