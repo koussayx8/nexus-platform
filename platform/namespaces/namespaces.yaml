@@ -1,3 +1,14 @@
+# NEXUS namespaces on main, each with its autonomy-level label.
+#
+# What:      Declares nexus-system, nexus-reasoner, nexus-prod, nexus-data,
+#            nexus-load and nexus-bot with their labels (nexus.io/autonomy-level,
+#            Pod Security). nexus-dev is declared on experiment/dev-state.
+# Called by: the API server; the label is read by Kyverno K1 and K3, the operator
+#            (intake level) and the bot.
+# Calls:     nothing.
+# Flow:      Git commit (level change) → Argo CD → Namespace label → K1 / operator
+# Deployed:  by the Argo CD "platform" app (platform/namespaces).
+#
 # NEXUS namespaces declared on main (spec §3, §12). nexus-dev is not here: sample-api-dev owns
 # it on experiment/dev-state (overlays/dev), so a level change there is a commit on that branch.
 # nexus.io/autonomy-level is the only autonomy control; a missing label means L0 (fail closed).

@@ -1,4 +1,13 @@
 #!/usr/bin/env bash
+# Checks that a forward-merge commit carries exactly main's tree.
+#
+# What:      Compares two trees with git diff; PASS only if identical, else lists
+#            each changed path. Read-only. Exit 0 pass, 1 fail, 2 usage.
+# Called by: a human before pushing a forward-merge into experiment/dev-state;
+#            tested by scripts/tests/forward-merge-check.sh (repo-checks.sh step 18).
+# Calls:     git rev-parse, git diff.
+# Flow:      local --no-ff merge → forward-merge-check.sh → PASS: push | FAIL: stop
+#
 # forward-merge-check.sh — compares a forward-merge's tree with main's (CLAUDE.md rule 11, ADR-021).
 #
 # Usage: scripts/forward-merge-check.sh <merge> <main>   (two commits or trees of the current repo)

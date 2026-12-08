@@ -1,4 +1,15 @@
 #!/usr/bin/env bash
+# Renders every Argo CD Application offline, as Argo CD would, for validation.
+#
+# What:       helm template for chart sources (value files from Git), kustomize
+#             build or plain manifests for path sources, written to an output dir;
+#             then project-check.py checks them against the AppProject.
+# Called by:  .github/scripts/repo-checks.sh (step 4).
+# Calls:      helm, kustomize, yq, python3, project-check.py,
+#             platform/argocd/applications/*.yaml.
+# Flow:       repo-checks.sh → render-apps.sh → project-check.py → kubeconform in
+#             repo-checks.sh | fail: exit non-zero
+#
 # render-apps.sh — render every ArgoCD Application offline, as ArgoCD would, then validate it (ADR-012).
 #
 #   * chart sources:  helm template <release> <chart@version> with value files from Git ($values/...)

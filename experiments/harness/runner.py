@@ -1,6 +1,18 @@
 #!/usr/bin/env python3
 """Experiment Runner (spec section 20, D17): inject, reset, ArgoCD refresh. Standard library.
 
+What:       Plans and runs one experiment operation as Cluster Admin: inject a
+            scenario, reset, refresh Argo CD, set the operator config, or set the
+            level label in the experiment clone's nexus-dev Namespace file.
+            Builds a plan of steps first; prints it without --execute, runs it
+            with --execute. Also routes the gate subcommand to gate.py.
+Called by:  the owner, by hand (python -m experiments.harness.runner ...);
+            batch.py (Runner); scripts/demo/lib.sh (NEXUS_DEMO_RUNNER).
+Calls:      kubectl (also the Argo CD refresh annotation), git in the experiment
+            clone, the Locust HTTP API, gate.py.
+Flow:       owner / batch.py / demo → runner.py plan → --execute: kubectl and HTTP
+            steps | fail: step error stops the plan
+
 The runner is the experiment system, outside the system under test. It acts as Cluster Admin
 and is run by the owner; nothing here is reachable from the operator or the Reasoner.
 

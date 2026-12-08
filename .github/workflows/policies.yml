@@ -1,3 +1,14 @@
+# Workflow "policies": kyverno test for K1-K6 and offline policy and network checks.
+#
+# What:      Installs the checksum-verified Kyverno CLI, runs kyverno test on
+#            platform/policies/tests, then scripts/tests/policies-offline.py and
+#            scripts/tests/network-offline.py.
+# Called by: GitHub Actions: pull requests and pushes to main or dev that touch the
+#            policies, network or their tests.
+# Calls:     the Kyverno CLI, scripts/tests/policies-offline.py,
+#            scripts/tests/network-offline.py.
+# Flow:      PR → policies job → green | fail: red
+#
 name: policies
 
 # Spec §19 "platform" workflow, M3 part: `kyverno test` in both directions for K1-K6 (spec §11),

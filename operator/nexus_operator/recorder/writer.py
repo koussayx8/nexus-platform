@@ -1,4 +1,18 @@
-"""The Flight Recorder Writer (spec §14; ADR-031).
+"""Flight Recorder Writer: append-only, idempotent PostgreSQL writes for every stage.
+
+What:       Recorder is the interface; PostgresRecorder writes incidents,
+            transitions, evidence bundles, proposals, gate decisions,
+            verifications and actions with INSERT ... ON CONFLICT DO NOTHING. Any
+            database error raises RecorderUnavailable (fail closed).
+Called by:  recorder/act.py (PostgresActRecorder, connect_act) and
+            recorder/actions.py; used by act.py and gate.py through the package.
+Writes:     tables incidents, transitions, evidence_bundles, proposals,
+            gate_decisions, verifications, actions (schema in
+            operator/k8s/flight-recorder-db/).
+Flow:       act path stage → writer.py → PostgreSQL | fail: RecorderUnavailable →
+            Blocked / recorder_unavailable
+
+The Flight Recorder Writer (spec §14; ADR-031).
 
 `Recorder` is the interface the operator's stages code against; `PostgresRecorder` implements it
 over an asyncpg-style pool (`execute`, `fetchval`, `fetchrow`). Three properties matter:

@@ -1,4 +1,16 @@
-"""The Evidence Collector (spec §4, §16): build the evidence/v1.2 bundle for one Incident.
+"""Evidence Collector: builds the evidence/v1.2 bundle for one Incident.
+
+What:       Reads the target's pods, Deployment, ReplicaSets, events, logs, the Argo
+            CD Application and Prometheus metrics (Z-scores, baseline), and returns
+            one bundle. Read-only. Env var values and Git content are never read.
+Called by:  act.py (ActPath, Detected/Diagnosing step: collect()). Built once at
+            startup by main.py (EvidenceCollector(...)).
+Calls:      kube.py (reads), the Prometheus HTTP API, gate.py helpers
+            (selector_of, ready_replicas, rollout_in_progress).
+Flow:       act.py → evidence.py → raw bundle → redact.py → Reasoner | fail:
+            CollectionError
+
+The Evidence Collector (spec §4, §16): build the evidence/v1.2 bundle for one Incident.
 
 evidence/v1.2 (ADR-044) is evidence/v1.1 plus three read-only additions, all untrusted and capped:
 `workload.podSpec` (a short summary of the current pod template: image, ports, probes, resources,

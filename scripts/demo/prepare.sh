@@ -1,4 +1,14 @@
 #!/usr/bin/env bash
+# Demo preparation: pre-check, halt, reset to the baseline at a level, settle,
+# re-activate.
+#
+# What:      Halts the kill switch, resets to the baseline at <level>, waits until
+#            Ready, settles, and re-activates the kill switch; --locust also
+#            restarts the baseline swarm. Typed "yes" before every change.
+# Called by: a human before the demo: bash scripts/demo/prepare.sh <level> [--locust].
+# Calls:     scripts/demo/lib.sh (prepare_cluster, runner, kubectl).
+# Flow:      presenter → prepare.sh → reset + settle → ready for a scenario script
+#
 # prepare.sh <level> [--locust] — before the jury: pre-check, halt the Kill Switch and reset to the
 # baseline at <level>, wait until Ready, settle, re-activate the Kill Switch; then stop. In front of
 # the jury, run the scenario with NEXUS_DEMO_SKIP_RESET=1 (no reset, no settle, strict pre-check).

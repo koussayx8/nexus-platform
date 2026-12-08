@@ -1,3 +1,17 @@
+# Root Argo CD Application (app of apps): syncs every file in
+# platform/argocd/applications/.
+#
+# What:      Points Argo CD at platform/argocd/applications on main, with automated
+#            sync, prune and selfHeal, so each child Application there is created
+#            and kept in sync.
+# Called by: applied once by scripts/bootstrap.sh (git show origin/main:... | kubectl
+#            apply), after the AppProject. Then read by the Argo CD application
+#            controller.
+# Calls:     the Git repository (main), the child Applications in
+#            platform/argocd/applications/.
+# Flow:      bootstrap.sh → root.yaml → Argo CD → child Applications → cluster
+# Deployed:  not by Argo CD; by scripts/bootstrap.sh only.
+#
 # Root Application: owns every Application in platform/argocd/applications/ (app of apps).
 # Applied ONLY by bootstrap.sh on a freshly built cluster, after the AppProject (ADR-014).
 # Never apply it to the pre-M0 cluster: its first sync would prune and cascade.

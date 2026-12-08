@@ -1,4 +1,15 @@
-"""Circuit Breaker and cool-down (spec §4, §9), counted from the Flight Recorder rows.
+"""Circuit breaker and cool-down, counted from recent Flight Recorder action rows.
+
+What:       Counts executed actions (one per incident and action, not per request)
+            in a look-back window and says if the breaker is open or the target is
+            still in cool-down. Rows older than breakerEpoch are ignored. Advisory
+            only.
+Called by:  gate.py (Gate, stage 5).
+Reads:      ActionRecord rows from ActRecorder.recent_actions (recorder/act.py).
+Flow:       gate.py stage 5 → breaker.py → open or cool-down: Escalated | else:
+            next stage
+
+Circuit Breaker and cool-down (spec §4, §9), counted from the Flight Recorder rows.
 
 The rows come from ActRecorder.recent_actions (recorder/act.py), one per request.
 

@@ -1,4 +1,15 @@
-"""The Action Executor (spec §4, §14): the only code that sends a mutating request.
+"""Action Executor: the only code that sends a mutating request (scale or evict).
+
+What:       Sends one request per call in write-ahead order: record the intent,
+            send, record the Audit-Id and outcome. Labels the answer (admitted,
+            RBAC or Kyverno 403, PDB 429, webhook 5xx). Decides nothing.
+Called by:  act.py (ActPath, Executing and Compensating). Built once at startup by
+            main.py (Executor(...)).
+Calls:      mutations.py (the request), recorder.execute_recorded (actions row).
+Flow:       act.py → executor.py → recorder intent → API server → recorder result
+            | fail: recorder down = nothing sent
+
+The Action Executor (spec §4, §14): the only code that sends a mutating request.
 
 One request per call, in the write-ahead order of §14, which recorder.execute_recorded runs:
   1. the caller has already put the idempotency key in status.execution (the pending record);

@@ -1,4 +1,14 @@
-"""Terminal-injection defence (spec §16A "Security of the client").
+"""Removes terminal escape codes and control characters from untrusted text.
+
+What:       sanitize() drops ANSI/VT escape sequences, control characters, bidi
+            overrides and zero-width characters, turns line breaks into spaces and
+            cuts the result to a maximum length.
+Called by:  render/views.py, commands/approvals.py; bot (main.py, richtext.py,
+            views.py); nexus-revert (prwatch.py, template.py).
+Calls:      nothing (re only).
+Flow:       untrusted string → sanitize() → safe string → terminal or chat
+
+Terminal-injection defence (spec §16A "Security of the client").
 
 Every untrusted string (evidence, model output, alert labels) goes through `sanitize` before it
 is printed: ANSI/VT escape sequences are removed whole, remaining control characters, Unicode

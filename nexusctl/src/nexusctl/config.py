@@ -1,4 +1,13 @@
-"""Configuration: a YAML file, then NEXUSCTL_* environment overrides (spec §16A "Configuration").
+"""nexusctl configuration: a YAML file, then NEXUSCTL_* environment overrides.
+
+What:       Loads incident namespace, approval max TTL and render settings from the
+            file (NEXUSCTL_CONFIG or ~/.config/nexusctl/config.yaml), then applies
+            NEXUSCTL_* variables. Reads no secrets.
+Called by:  app.py (main_options: config.load()).
+Reads:      the config file and NEXUSCTL_* environment variables.
+Flow:       nexusctl start → config.load() → Config → app.py
+
+Configuration: a YAML file, then NEXUSCTL_* environment overrides (spec §16A "Configuration").
 Secrets arrive only through the environment and are never read here."""
 
 import os

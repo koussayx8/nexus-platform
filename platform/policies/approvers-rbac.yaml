@@ -1,3 +1,16 @@
+# RBAC for the approval path: Kyverno may read Incidents; group nexus-approvers may
+# approve.
+#
+# What:      An aggregated ClusterRole lets Kyverno read Incidents (for the K3
+#            lookup). Role and binding let group nexus-approvers read, create and
+#            patch Incidents in nexus-system; a ClusterRole lets them read
+#            namespaces.
+# Called by: the API server authorizer, on each request by Kyverno or a member of
+#            nexus-approvers.
+# Calls:     nothing.
+# Flow:      approver request → RBAC → Kyverno K5 → stored
+# Deployed:  by the Argo CD "platform" app (platform/m3-live → ../policies).
+#
 # RBAC the approval path needs (spec §11 rows "Group nexus-approvers" and "Kyverno admission
 # controller"). Kept beside the policies it serves, under CODEOWNERS.
 #

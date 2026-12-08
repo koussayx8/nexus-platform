@@ -1,3 +1,15 @@
+# NetworkPolicies for nexus-bot: default deny, outbound only (DNS, API server,
+# HTTPS).
+#
+# What:      No ingress rule, so nothing can connect in. The bot may reach DNS, the
+#            Kubernetes API (10.43.0.1:443 and :6443) and public HTTPS on 443
+#            (Telegram, GitHub).
+# Called by: the cluster's NetworkPolicy enforcement (k3s), on each connection.
+# Calls:     nothing.
+# Flow:      bot → Telegram / GitHub / API server → allowed | inbound: dropped
+# Deployed:  by the Argo CD "platform" app (platform/m3-live → ../network →
+#            nexus-bot).
+#
 # NetworkPolicies for nexus-bot (ADR-040 decision 2 and stated limit 6; spec §18 pattern).
 # Listed by platform/network/kustomization.yaml (platform/m3-live, the platform Application).
 # Outbound only: no ingress rule exists, so default-deny refuses every inbound connection.

@@ -1,4 +1,16 @@
-"""Approve, Reject and Explain presses (ADR-040 decision 7 and the press sequence, steps 3-8).
+"""Handles Approve, Reject and Explain button presses.
+
+What:       On a press it re-reads the live Incident, requires AwaitingApproval, no
+            decision yet and a hash that matches the button, then writes
+            spec.approval with the resourceVersion just read, as the allowlisted
+            approver. A stale or repeated press writes nothing.
+Called by:  main.py (Bot._press: handle_press()).
+Calls:      kube.py (Reader re-read, Approver patch), nexus_client.approval
+            (build the approval), views.py, payload.py.
+Flow:       button press → main.py → decide.py → Incident patch (impersonated) →
+            API server → Kyverno K5 | fail: stale, wrong phase, denied = no write
+
+Approve, Reject and Explain presses (ADR-040 decision 7 and the press sequence, steps 3-8).
 
 The bot keeps no table of what it showed. On a press it re-reads the live Incident as itself,
 requires phase AwaitingApproval, no decision yet and a stored hash that starts with the 32 hex

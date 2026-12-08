@@ -1,3 +1,13 @@
+# Workflow "repo-checks": the required check on every pull request and push to main
+# and dev.
+#
+# What:      Installs pinned, checksum-verified tools (GitLeaks, kubeconform,
+#            kustomize, ...) and runs .github/scripts/repo-checks.sh on the
+#            commit range. Not path-filtered, so it always runs.
+# Called by: GitHub Actions: every pull request and push to main or dev.
+# Calls:     .github/scripts/repo-checks.sh.
+# Flow:      PR → repo-checks job → repo-checks.sh → green (merge allowed) | fail: red
+#
 name: repo-checks
 
 # The required check on main and dev (ADR-012). Deliberately not path-filtered:

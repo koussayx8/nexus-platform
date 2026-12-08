@@ -1,4 +1,15 @@
-"""The GitHub REST calls C8 needs, and nothing else (ADR-041 decisions 8, 9, 11; merge recognition).
+"""The few GitHub REST calls C8 needs: list and get pull requests, check a branch,
+open a PR.
+
+What:       GET pulls, GET one pull, GET a branch ref, POST a pull request (not a
+            draft, maintainer_can_modify false). There is no merge, review, label or
+            comment call. The token is sent only in the Authorization header.
+Called by:  service.py, revert.py, prwatch.py; built by bot/nexus_bot/main.py and
+            main.py (GitHub(HttpTransport(...))).
+Calls:      https://api.github.com.
+Flow:       service.py → github.py → GitHub API | fail: GitHubError
+
+The GitHub REST calls C8 needs, and nothing else (ADR-041 decisions 8, 9, 11; merge recognition).
 
 There is no merge call, no auto-merge, no review, no label, no comment: a test reads this module's
 source to keep it so. Every pull request is created with `maintainer_can_modify: false` and

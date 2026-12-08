@@ -374,7 +374,7 @@ Reported, not adapted silently. The rows that change the spec are in the spec v1
 | U3 | The operator reconciles an Incident it did not create from an alert (plan 3.2) | Block 8, first task: an envtest case that creates a `human` Incident |
 | U4 | `evidence.py:161` sets `"note": None`; whether the prompt renders `incident.note` | Read `evidence.py` and `reasoner/nexus_reasoner/prompt.py` in Block 8. A prompt change must land before the Block 9 freeze |
 | U5 | The audit policy (ADR-036) records Incident patches with `impersonatedUser` | After the first live approve: `scripts/audit-join.py` output for that Incident |
-| U6 | Alertmanager can reach `api.telegram.org` (no NetworkPolicy file exists for `monitoring` under `platform/network/`) | Block 7: one test alert |
+| U6 | Alertmanager can reach `api.telegram.org` (no NetworkPolicy file exists for `monitoring` under `platform/network/`) | **Settled 2026-11-30:** the test alert reached the owner's Telegram ("Live check" in "Alertmanager route enabled") |
 | U8 | Groq applies rate limits per API key, not per account or organisation. If they are per account, a separate key does not separate the limits, and only "disabled on run days" protects the runs | Groq's rate-limit documentation and the response headers of one call per key, in Block 8 |
 | U7 | Telegram's limits as used here: 64-byte `callback_data`, 4096-character messages, one `getUpdates` consumer per token | The Bot API reference, read at build time; the unit tests pin the first two |
 
@@ -495,8 +495,28 @@ wrapping in the default font. Settled by the next live deployment.
 
 | Finding | Evidence | Consequence |
 | --- | --- | --- |
-| **`parse_mode: ''` does not reach Alertmanager.** Contradicts the values file's "plain text, as the bot" | Prometheus Operator v0.91.0 rewrites the config (the live `alertmanagerConfigSelector` is `{}`, not null) through a struct with `parse_mode,omitempty` (`pkg/alertmanager/types.go:400`); Alertmanager v0.32.2 defaults `ParseMode` to `HTML` (`config/notifiers.go:188`) | The receiver uses HTML; Alertmanager renders it through its HTML template (`TmplHTML`). Decision 11 covers the bot's messages, not these. Settled live by `/api/v2/status`. Owner's decision |
+| **`parse_mode: ''` does not reach Alertmanager.** Contradicts the values file's "plain text, as the bot" | Prometheus Operator v0.91.0 rewrites the config (the live `alertmanagerConfigSelector` is `{}`, not null) through a struct with `parse_mode,omitempty` (`pkg/alertmanager/types.go:400`); Alertmanager v0.32.2 defaults `ParseMode` to `HTML` (`config/notifiers.go:188`) | The receiver uses HTML; Alertmanager renders it through its HTML template (`TmplHTML`). Decision 11 covers the bot's messages, not these. Live on 2026-11-30, `/api/v2/status` shows `parse_mode: HTML`. **Accepted by the owner (2026-11-30)**: see "Live check" below |
 | **The Secret is a required volume** | `alertmanagerSpec.secrets`; the pod waits in `ContainerCreating` without it | Create the Secret before the route reaches `main`. `scripts/bootstrap.sh` step c creates or updates it from `~/.nexus/telegram-bot.token` and `~/.nexus/telegram-chat-id` (server-side apply) and stops if either file is missing; `scripts/verify-state.sh` M20 checks 2 keys and Alertmanager Ready |
+
+### Live check, 2026-11-30
+
+Promoted in #335 (merge commit `2f30098`). Read-only checks after the sync, then one test alert sent by the owner (the
+permission rules deny that POST to Claude Code).
+
+| Check | Result |
+| --- | --- |
+| Sync | `observability` Synced and Healthy at `2f30098` (20:24:54Z) |
+| Alertmanager | Restarted Ready at 20:24:45Z; configuration loaded at 20:24:49Z and 20:24:52Z with no error. The config-reloader logged one `connection refused` at 20:24:47Z, before Alertmanager listened; its next attempt succeeded. The Prometheus Operator logged no warning |
+| Loaded route | `nexus_target=~".+"` to `nexus-telegram` (`bot_token_file`, `chat_id_file`, `send_resolved: true`, `parse_mode: HTML`); every other alert to `null` |
+| Operator polling | `nexus_operator_alertmanager_errors` 1 → 2, the one failure during the restart (20:24:51Z); no later failure |
+| Test alert | `NexusTelegramRouteTest`, `nexus_target=route-test/telegram`: firing and resolved both reached the owner's Telegram (21:10Z and 21:15Z). `alertmanager_notifications_total{integration="telegram"}` = 2, every failure reason 0 |
+| Operator | Logged `ignored … namespace 'route-test' is outside C3` (21:08:51Z); no Incident created |
+
+**Owner's decision on the parse mode (2026-11-30): HTML is accepted.** These messages come from Alertmanager's own
+template over the labels and annotations of NEXUS's alert rules, not from model output or logs. HTML mode escapes
+every value, so no label can format or link itself, and decision 11 (no parse mode) stays a rule for the bot's own
+messages. One difference stays: a message over Telegram's limit is replaced by Alertmanager's fixed notice, not cut.
+The values file keeps `parse_mode: ''` (a no-op: the operator drops it) and says so.
 
 ## Consequences
 

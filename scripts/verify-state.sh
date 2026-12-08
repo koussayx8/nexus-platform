@@ -1,4 +1,18 @@
 #!/usr/bin/env bash
+# Asserts the target platform state by milestone and writes docs/CURRENT_STATE.md.
+#
+# What:      Read-only checks (Applications, digests, namespaces and levels, pods,
+#            CRD, operator, Flight Recorder, RBAC, and with --milestone m3 the
+#            Kyverno policies, NetworkPolicies and Reasoner). Any failed check makes
+#            the exit code non-zero.
+# Called by: scripts/bootstrap.sh (step i), or a human by hand; tested offline by
+#            scripts/tests/verify-*.sh (repo-checks.sh).
+# Calls:     kubectl (read), helm list, git, curl, scripts/lib/readonly.sh,
+#            scripts/lib/apps-stable.jq.
+# Writes:    docs/CURRENT_STATE.md.
+# Flow:      bootstrap.sh / human → verify-state.sh → CURRENT_STATE.md | fail:
+#            exit non-zero
+#
 # verify-state.sh — asserts the M0 target state and writes docs/CURRENT_STATE.md.
 #
 # Spec §25/§27, TASKS.md M0-5 item 2. Unlike capture-state.sh's check() (findings never fail

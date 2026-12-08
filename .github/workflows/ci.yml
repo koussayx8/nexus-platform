@@ -1,3 +1,17 @@
+# Workflow "NEXUS CI Pipeline": sample-api lint, tests, SAST, secret scan, image,
+# sign, bump.
+#
+# What:      lint and test (ruff, pytest), security-sast and security-secrets on each
+#            PR. On main: build pushes the multi-arch image to ghcr.io, sign signs it
+#            with Cosign keyless, digest-bump opens a PR into dev for
+#            overlays/dev/kustomization.yaml.
+# Called by: GitHub Actions: push to main and pull requests to main or dev that touch
+#            apps/sample-api or this workflow.
+# Calls:     apps/sample-api/Dockerfile, .github/scripts/bump_digest.py, ghcr.io,
+#            Sigstore.
+# Flow:      CI build → cosign sign → bump_digest.py → PR to dev (human merges) →
+#            main → experiment/dev-state → Argo CD syncs nexus-dev
+#
 name: NEXUS CI Pipeline
 
 # sample-api: lint, tests, SAST and secret scan on every pull request that touches it; on main the

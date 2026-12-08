@@ -34,7 +34,7 @@ def test_receivers_are_the_base_plus_telegram() -> None:
     [tg] = TG["config"]["receivers"][len(base):]
     assert tg["name"] == "nexus-telegram"
     [cfg] = tg["telegram_configs"]
-    assert cfg["parse_mode"] == ""  # asks for plain text (see the values file's comment)
+    assert cfg["parse_mode"] == ""  # a no-op; the effective mode is HTML (see the values file's comment)
     assert "bot_token" not in cfg  # the token is a file from a Secret, never a value in Git
     assert cfg["bot_token_file"].startswith("/etc/alertmanager/secrets/alertmanager-telegram/")
     assert "chat_id" not in cfg  # so is the chat ID

@@ -1,4 +1,17 @@
-"""The Verifier (spec §9): repair criteria checked against the raw pre-fault baseline.
+"""Verifier: checks the repair against the raw pre-fault baseline, not the alert.
+
+What:       Queries Prometheus for latency p95, in-flight, error ratio and request
+            rate and compares each with the baseline stored at detection
+            (mean + 3 x stddev). Also checks pods Ready and no rollout. Unknown
+            counts as not met.
+Called by:  act.py (ActPath, Verifying). Built once at startup by main.py
+            (Verifier(...), Prometheus(...)).
+Calls:      Prometheus HTTP API (prometheusURL), kube.py (pods, Deployment),
+            gate.py helpers.
+Flow:       executor.py done → act.py → verifier.py → met: Resolved | timeout:
+            Compensating
+
+The Verifier (spec §9): repair criteria checked against the raw pre-fault baseline.
 
 The catalogue owns the criteria. The Reasoner's expectedEffect is never read. ADR-024: an alert
 that clears is not a recovery — a sustained fault enters the Z-score baseline within 3 min — so

@@ -1,4 +1,16 @@
-"""The write-ahead sequence (spec §14, I14): intent row, then the request, then the completion.
+"""Write-ahead sequence for one request: intent row, then the request, then the
+completion.
+
+What:       execute_recorded() commits the actions row first; if that fails the
+            request is never sent. Then it sends, then stores the Audit-Id and
+            status. An idempotency key already recorded is not sent again.
+Called by:  executor.py (Executor.run, through the recorder package).
+Writes:     Flight Recorder table actions (begin_action, complete_action).
+Calls:      recorder/writer.py, recorder/audit.py (ApiResult).
+Flow:       executor.py → begin_action → send → complete_action | fail: recorder
+            down = nothing sent; completion fails = completion_pending
+
+The write-ahead sequence (spec §14, I14): intent row, then the request, then the completion.
 
     execute_recorded(recorder, intent, send)
 

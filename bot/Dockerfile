@@ -1,3 +1,15 @@
+# nexus-bot image: the Telegram bot plus nexus-client, nexusctl's renderer,
+# nexus-revert and git.
+#
+# What:      Builder stage installs hashed requirements; runtime stage adds git,
+#            user 10001 and copies nexus_client, nexusctl/render, nexus_revert and
+#            nexus_bot. Starts python -m nexus_bot.main. No port.
+# Called by: the build job in .github/workflows/bot.yml (context: repository root).
+# Calls:     bot/requirements.txt, libs/nexus-client, nexusctl/src/nexusctl/render,
+#            libs/nexus-revert, bot/nexus_bot.
+# Flow:      bot.yml build → image → sign → digest bump → bot/k8s/deployment.yaml →
+#            Argo CD nexus-bot app → bot pod
+#
 # The NEXUS Telegram bot image (ADR-040 step 1). Build context: the repository root, because the
 # image carries three packages that live elsewhere in the repository (one copy of each, taken at
 # build time):

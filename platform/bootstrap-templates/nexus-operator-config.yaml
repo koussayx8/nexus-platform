@@ -1,3 +1,15 @@
+# Template of ConfigMap nexus-operator-config, the operator's admin-owned settings.
+#
+# What:      Creates nexus-system/nexus-operator-config with poll and reconcile
+#            periods, alertmanagerURL, advisoryChecks, approvalTTL, breakerEpoch,
+#            Reasoner and Flight Recorder settings. The keys are listed below.
+# Called by: scripts/bootstrap.sh (step g, create-only). The operator reads it at
+#            startup (operator/nexus_operator/config.py); the harness runner changes
+#            it per run.
+# Calls:     nothing.
+# Flow:      bootstrap.sh → ConfigMap → operator main.py at startup
+# Deployed:  not by Argo CD (a reset or sync can never change it).
+#
 # Admin-owned operator configuration (spec line 393; ADR-019). bootstrap.sh creates it once, from
 # this template on main, and never through ArgoCD (spec line 924), so an experiment reset or a
 # reconciliation can never silently change it. The operator reads it at startup (a change takes

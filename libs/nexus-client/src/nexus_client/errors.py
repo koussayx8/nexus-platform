@@ -1,4 +1,13 @@
-"""Errors the client raises; nexusctl maps each to one exit code (spec §16A)."""
+"""Error types the client raises; nexusctl maps each to one exit code.
+
+What:       NexusClientError and its subclasses NotFound, Denied, Conflict,
+            Unreachable, StaleProposal and WrongPhase.
+Called by:  incidents.py and approval.py (raise them); nexusctl commands and the bot
+            (catch them).
+Calls:      nothing.
+Flow:       API answer → incidents.py raises → nexusctl exit code / bot reply
+
+Errors the client raises; nexusctl maps each to one exit code (spec §16A)."""
 
 
 class NexusClientError(Exception):

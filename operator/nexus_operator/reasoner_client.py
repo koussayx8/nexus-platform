@@ -1,4 +1,17 @@
-"""The Reasoner Client (spec §4, §6 transitions 4-6, §17): one HTTP call to the untrusted Reasoner.
+"""Reasoner Client: one HTTP call that sends the redacted bundle and gets a proposal.
+
+What:       POSTs {bundle, context} to {reasonerEndpoint}/v1/propose, one attempt,
+            with a timeout of reasonerTimeoutSeconds + 5 s. Refuses to send a bundle
+            that is not redacted. Returns the proposal or a failure reason, so the
+            caller can fall back to the Rules Engine R1.
+Called by:  act.py (ActPath, Diagnosing). Built at startup by main.py when
+            reasonerEndpoint is set.
+Calls:      the Reasoner service (reasoner/nexus_reasoner/service.py) over HTTP,
+            redact.py (check), proposal.py.
+Flow:       act.py → reasoner_client.py → Reasoner /v1/propose → proposal | fail:
+            act.py uses rules.py once
+
+The Reasoner Client (spec §4, §6 transitions 4-6, §17): one HTTP call to the untrusted Reasoner.
 
   POST {reasonerEndpoint}/v1/propose   {"bundle": <redacted evidence/v1>, "context": {...}}
   200 -> {"proposal": <proposal/v1>, "metadata": {...}}

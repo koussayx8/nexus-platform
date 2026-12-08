@@ -1,4 +1,15 @@
-"""list and explain (spec §16A, MUST). Read-only."""
+"""nexusctl list and explain: read-only views of Incidents.
+
+What:       run_list() prints a table of Incidents (filters --active, --phase, --ns,
+            --since);
+            run_explain() prints one Incident's trusted fields first and its
+            untrusted text in boxes, or as JSON/YAML.
+Called by:  app.py (list_cmd → run_list(), explain_cmd → run_explain()).
+Calls:      nexus_client.incidents (list, get), render/views.py, exitcodes.py.
+Flow:       nexusctl list / explain → incidents.py → Kubernetes API (read) →
+            printed view | fail: exit 3 not found, 9 unreachable
+
+list and explain (spec §16A, MUST). Read-only."""
 
 import json
 import re

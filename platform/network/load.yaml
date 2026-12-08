@@ -1,3 +1,13 @@
+# NetworkPolicies for nexus-load: default deny, Locust internal traffic and
+# sample-api egress.
+#
+# What:      Locust workers talk to the master on 5557; Locust may reach DNS and
+#            sample-api:8000 in nexus-dev and nexus-prod. Nothing else in or out.
+# Called by: the cluster's NetworkPolicy enforcement (k3s), on each connection.
+# Calls:     nothing.
+# Flow:      Locust → sample-api:8000 → allowed | any other: dropped
+# Deployed:  by the Argo CD "platform" app (platform/m3-live → ../network).
+#
 # NetworkPolicies for nexus-load (spec §18, ADR-033). Locust. Closes the unauthenticated Locust master API (TASKS.md Later, M1b-9 L1).
 ---
 # Starting point for every NEXUS namespace: nothing in, nothing out until a policy below allows it.

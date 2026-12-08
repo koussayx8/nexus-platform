@@ -1,4 +1,17 @@
-"""Commit validation and the mechanical revert (ADR-041 decisions 6, 7, 11; checks 1-6).
+"""Checks the named commit (checks 1-6) and prepares and pushes the mechanical revert.
+
+What:       Checks the commit: full SHA (1), recent and on the tracked branch (2),
+            one parent (3), only files under the overlay and none on the deny list
+            (4), reverts cleanly and changes something (5), no open revert PR or
+            branch (6). Then runs git revert --no-commit, commits on a
+            nexus/revert-... branch and pushes it to the fork. The first failing
+            check stops it; nothing is pushed.
+Called by:  service.py (prepare, push).
+Calls:      gitcmd.py, github.py (branch_exists, open_pulls), trigger.py, config.py.
+Flow:       service.py → revert.prepare() → push to fork → service opens PR |
+            fail: Refusal naming the check
+
+Commit validation and the mechanical revert (ADR-041 decisions 6, 7, 11; checks 1-6).
 
 The first failing check ends the attempt, names the check, and nothing is pushed. The diff is
 `git revert --no-commit <sha>` computed here; no Reasoner output reaches the diff, the commit

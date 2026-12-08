@@ -1,3 +1,16 @@
+# RBAC for the Telegram bot: read Incidents and a few objects, impersonate one
+# approver.
+#
+# What:      A ClusterRole lets the bot impersonate exactly one user and the group
+#            nexus-approvers (by resourceNames). Roles let it read Incidents and
+#            ConfigMap nexus-killswitch in nexus-system, list pods and Deployments
+#            in nexus-dev and nexus-prod, and get those two Namespaces.
+# Called by: the API server authorizer, on each request by
+#            system:serviceaccount:nexus-bot:nexus-bot.
+# Calls:     nothing.
+# Flow:      bot request → RBAC → allowed (read / impersonate) | else: 403
+# Deployed:  by the Argo CD "platform" app (platform/rbac → nexus-bot).
+#
 # The Telegram bot's RBAC (ADR-040 decisions 4 and 5; the YAML of its "RBAC" section, narrowed to
 # the verbs the code calls). Listed by platform/rbac/kustomization.yaml (the platform Application).
 #

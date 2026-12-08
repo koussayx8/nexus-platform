@@ -1,3 +1,17 @@
+# K5 Incident approval: who may write spec.approval, what it must pin, and who
+# approved.
+#
+# What:      Kyverno stamps approvedBy and approvedAt from the request, allows the
+#            change only for group nexus-approvers, requires expiresAt at most
+#            15 min ahead, and requires the proposal hash, action and replicas to
+#            match the Incident's status.proposal.
+# Called by: the Kyverno admission webhook, on each Incident CREATE or UPDATE
+#            (failurePolicy: Fail). Writes come from nexusctl and the bot.
+# Reads:     the Incident in the request (old and new).
+# Flow:      nexusctl / bot approval → API server → CRD C2 → Kyverno K5 → stored |
+#            fail: denied
+# Deployed:  by the Argo CD "platform" app (platform/m3-live → ../policies).
+#
 # K5 nexus-incident-approval (spec §11, §16A). Who may write spec.approval, what it must pin,
 # and who it says approved it. Rules run mutate first, then validate. Tests: tests/k5.
 #   stamp-approver      first write of spec.approval: approvedBy/approvedAt come from the request

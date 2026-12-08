@@ -1,4 +1,13 @@
-"""Pydantic models of the Incident CRD (spec §8). `extra="ignore"`: the client reads what it
+"""Pydantic models of the Incident CRD (spec, status, approval, proposal).
+
+What:       Read-only typed view of an Incident; unknown fields are ignored, field
+            names are the CRD's camelCase names.
+Called by:  incidents.py, approval.py; nexusctl (commands, render/views.py); bot
+            (commands.py, decide.py, kube.py, payload.py, push.py, views.py).
+Calls:      pydantic.
+Flow:       API JSON → models.Incident → nexusctl / bot views
+
+Pydantic models of the Incident CRD (spec §8). `extra="ignore"`: the client reads what it
 needs and never rewrites the rest. Field names are the CRD's own (camelCase)."""
 
 from typing import Any, Literal

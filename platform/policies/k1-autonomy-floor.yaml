@@ -1,3 +1,15 @@
+# K1 autonomy floor: refuses every NEXUS change unless the namespace level is 2 or 3.
+#
+# What:      Kyverno denies a Deployment scale or Pod eviction sent by nexus-operator
+#            or nexus-baseline unless the target namespace has label
+#            nexus.io/autonomy-level 2 or 3. A missing label is denied.
+# Called by: the Kyverno admission webhook, on each matching request (failurePolicy:
+#            Fail, so Kyverno down = refused).
+# Reads:     the target Namespace's labels (Kyverno apiCall).
+# Flow:      operator scale/evict → API server → Kyverno K1 → level 2-3: next policy
+#            | else: denied
+# Deployed:  by the Argo CD "platform" app (platform/m3-live → ../policies).
+#
 # K1 nexus-autonomy-floor (spec §11). Deny a NEXUS mutation unless the namespace label
 # nexus.io/autonomy-level is 2 or 3. A missing label denies (fail closed, same as L0).
 # Tests: platform/policies/tests/k1.

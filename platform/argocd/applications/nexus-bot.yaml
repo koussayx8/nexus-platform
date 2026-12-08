@@ -1,3 +1,13 @@
+# Argo CD Application "nexus-bot": the Telegram approval bot from bot/k8s.
+#
+# What:      Syncs bot/k8s (ServiceAccount, ConfigMap, Deployment) from main into
+#            nexus-bot. Namespace, RBAC and NetworkPolicies come from the platform
+#            Application.
+# Called by: the Argo CD application controller (child of the root Application).
+# Calls:     bot/k8s on main.
+# Flow:      Git main → this Application → Argo CD → nexus-bot
+# Deployed:  by the Argo CD "root" app (platform/argocd/root.yaml).
+#
 # The Telegram approval bot (ADR-040, Block 7): bot/k8s, i.e. its ServiceAccount, configuration
 # and Deployment in nexus-bot. The namespace itself, the bot's RBAC (platform/rbac/nexus-bot) and
 # its NetworkPolicies (platform/network/nexus-bot) are in the platform Application, as for every

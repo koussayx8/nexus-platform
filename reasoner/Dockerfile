@@ -1,3 +1,16 @@
+# Reasoner image: builds the runbook index at build time, then runs nexus_reasoner.
+#
+# What:      index stage: runs rag.py index over runbooks/ (fails the build if the
+#            lint fails). Final stage: user 10001, three operator modules, bm25.py,
+#            nexus_reasoner and the index at /app/index. Starts python -m
+#            nexus_reasoner. Standard library only.
+# Called by: the build job in .github/workflows/reasoner.yml (context: repository
+#            root).
+# Calls:     operator/nexus_operator/, experiments/harness/{bm25,rag,operator_lib}.py,
+#            runbooks/, reasoner/nexus_reasoner/.
+# Flow:      reasoner.yml build → image → sign → digest bump →
+#            reasoner/k8s/deployment.yaml → Reasoner pod
+#
 # The Reasoner image (spec §16, §19). Build context: the repository root, because the image carries
 # files that live elsewhere in the repository (one copy of each, taken at build time):
 #   operator/nexus_operator/{catalogue,proposal,rules}.py   the Action Catalogue, proposal/v1, R1

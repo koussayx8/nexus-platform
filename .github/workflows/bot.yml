@@ -1,3 +1,16 @@
+# Workflow "NEXUS Bot": lint, mypy, tests, then build, sign and digest-bump the bot
+# image.
+#
+# What:      test: ruff, strict mypy, pytest. build: multi-arch image; on PRs only
+#            built, checked and Trivy-scanned. On main: pushed to ghcr.io, scanned
+#            by digest, signed with Cosign keyless, and a digest-bump PR into dev
+#            opened for bot/k8s/deployment.yaml.
+# Called by: GitHub Actions: push to main and pull requests to main or dev that touch
+#            bot/, nexus-client, nexusctl's renderer or nexus-revert.
+# Calls:     bot/Dockerfile, .github/scripts/bump_digest.py, ghcr.io, Sigstore.
+# Flow:      push → test → build → sign → digest-bump → PR to dev | fail: job red,
+#            nothing pushed
+#
 name: NEXUS Bot
 
 # The Telegram bot's pipeline (ADR-040 step 1; spec §19), as operator.yml: lint, strict mypy and

@@ -1,3 +1,13 @@
+# Argo CD Application "sample-api-dev": sample-api in nexus-dev, from branch
+# experiment/dev-state.
+#
+# What:      Syncs overlays/dev from experiment/dev-state (not main) into nexus-dev.
+#            That branch is where the experiment runner injects faults and resets.
+# Called by: the Argo CD application controller (child of the root Application).
+# Calls:     overlays/dev on experiment/dev-state.
+# Flow:      runner commit on experiment/dev-state → this Application → nexus-dev
+# Deployed:  by the Argo CD "root" app (platform/argocd/root.yaml).
+#
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:

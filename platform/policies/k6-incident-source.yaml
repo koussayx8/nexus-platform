@@ -1,3 +1,15 @@
+# K6 Incident source: who may create which kind of Incident; stamps the requester.
+#
+# What:      Kyverno sets spec.source.requester from the request identity on create,
+#            allows source.type detector only from nexus-operator (or
+#            nexus-baseline) and source.type human only from group nexus-approvers.
+# Called by: the Kyverno admission webhook, on each Incident CREATE (failurePolicy:
+#            Fail).
+# Reads:     the request's user info and the new Incident.
+# Flow:      poller.py / human create → API server → Kyverno K6 → stored | fail:
+#            denied
+# Deployed:  by the Argo CD "platform" app (platform/m3-live → ../policies).
+#
 # K6 nexus-incident-source (spec §11). Who may create which kind of Incident, and who the
 # Incident says created it. Tests: tests/k6.
 #   stamp-requester     source.requester comes from the request identity; a client value is

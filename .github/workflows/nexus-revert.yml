@@ -1,3 +1,12 @@
+# Workflow "nexus-revert": ruff, strict mypy and pytest for libs/nexus-revert (C8).
+#
+# What:      Offline checks only: git runs on file:// fixture repos and GitHub is a
+#            fake. No image is built here (the bot image carries the library).
+# Called by: GitHub Actions: pull requests and pushes to main or dev that touch
+#            libs/nexus-revert, libs/nexus-client, nexusctl or this workflow.
+# Calls:     ruff, mypy, pytest.
+# Flow:      PR → nexus-revert job → green | fail: red
+#
 name: nexus-revert
 
 # C8 (ADR-041): ruff, strict mypy and pytest for libs/nexus-revert. Offline: git runs on file://

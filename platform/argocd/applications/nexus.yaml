@@ -1,3 +1,14 @@
+# Argo CD Application "nexus": the NEXUS Operator and Flight Recorder DB from
+# operator/k8s.
+#
+# What:      Syncs operator/k8s (operator Deployment, ServiceAccount, metrics
+#            Service, Flight Recorder DB) from main into nexus-system, with
+#            automated sync, prune and selfHeal, and a few ignoreDifferences.
+# Called by: the Argo CD application controller (child of the root Application).
+# Calls:     operator/k8s on main.
+# Flow:      Git main → this Application → Argo CD → nexus-system
+# Deployed:  by the Argo CD "root" app (platform/argocd/root.yaml).
+#
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:

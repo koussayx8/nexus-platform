@@ -1,4 +1,14 @@
-"""Schema validation for proposal/v1 (spec §16) — Safety Gate stage 1.
+"""Proposal schema check (Safety Gate stage 1) and the canonical proposal hash.
+
+What:       Hand-written strict validation of proposal/v1 (unknown keys fail) and
+            hash_of(), the sha256 of the canonical JSON. Shape only; action and
+            bounds are checked in later stages.
+Called by:  gate.py (stage 1), act.py, reasoner_client.py; reasoner service.py;
+            harness (operator_lib.py) and bake-off tests.
+Calls:      catalogue.py (fault classes, recommendation kinds).
+Flow:       Reasoner output → proposal.validate() → valid: stage 2 | fail: Blocked
+
+Schema validation for proposal/v1 (spec §16) — Safety Gate stage 1.
 
 The Reasoner is untrusted: whatever it returns is data until this check passes. The check is
 strict (unknown keys fail) and hand-written, so the operator image carries no schema library.

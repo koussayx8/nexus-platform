@@ -1,3 +1,14 @@
+# NEXUS Operator image: nexus_operator on python:3.12-slim, started by kopf run.
+#
+# What:      Builder stage installs hashed requirements; runtime stage adds user
+#            10001 and copies nexus_operator. Starts kopf run --standalone
+#            --namespace nexus-system -m nexus_operator.main, liveness on 8080.
+# Called by: the build job in .github/workflows/operator.yml;
+#            .github/workflows/base-compare.yml uses the same app.
+# Calls:     operator/requirements.txt, operator/nexus_operator/.
+# Flow:      operator.yml build → image → sign → digest bump →
+#            operator/k8s/deployment.yaml → Argo CD nexus app → operator pod
+#
 # The NEXUS Operator image (M1b-8; spec §4, §19). Runs as UID 10001 with no writes at runtime, so
 # the Deployment can set runAsNonRoot and readOnlyRootFilesystem (restricted Pod Security).
 # Base pinned by index digest (python:3.12-slim, 2026-10-02).
@@ -19,6 +30,7 @@ WORKDIR /app
 COPY nexus_operator/ nexus_operator/
 USER 10001:10001
 EXPOSE 8080
-# Liveness only (Kopf's probe endpoint); metrics arrive in M2.
+# Port 8080: liveness (Kopf's probe endpoint). /metrics is served on metricsPort (default 9102)
+# by nexus_operator/metrics.py (added in M2).
 ENTRYPOINT ["kopf", "run", "--standalone", "--namespace", "nexus-system", \
             "--liveness=http://0.0.0.0:8080/healthz", "-m", "nexus_operator.main"]

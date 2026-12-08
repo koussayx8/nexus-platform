@@ -1,4 +1,16 @@
-"""Pushes for AwaitingApproval, Escalated, Resolved and Blocked (D9; ADR-040 step 4).
+"""Pushes a message for each Incident that reaches AwaitingApproval, Escalated,
+Resolved or Blocked.
+
+What:       Each scan lists Incidents and sends one message per Incident and phase
+            to every allowlisted user (with Approve/Reject/Explain buttons when
+            awaiting approval). Also reports kill switch and level changes. Keeps
+            no persistent state.
+Called by:  main.py (Pusher.tick in the push loop thread).
+Calls:      kube.py (Reader), telegram.py (send_message), views.py, payload.py.
+Flow:       Incident phase change → push.py scan → views.py text → telegram.py →
+            user's private chat
+
+Pushes for AwaitingApproval, Escalated, Resolved and Blocked (D9; ADR-040 step 4).
 
 One message per Incident and phase, to every allowlisted user's private chat. The bot keeps no
 persistent state. On the first scan after a start:
