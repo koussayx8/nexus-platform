@@ -1,4 +1,17 @@
-"""NEXUS Sample API — FastAPI service for CI/CD pipeline validation."""
+"""Sample API: the FastAPI service NEXUS watches and repairs in the experiments.
+
+What:       Serves /, /health, /ready, /items (reads table items from PostgreSQL)
+            and /metrics. When NEXUS_FAULTS_ENABLED is "true" it also adds fault
+            hooks: POST /fault/hang, GET /work/cpu, POST /fault/inject-logs.
+Called by:  uvicorn main:app, the CMD in apps/sample-api/Dockerfile (Deployment in
+            apps/sample-api/k8s, shipped to nexus-dev and nexus-prod). Requests
+            come from Locust (platform/load) and the harness runner (fault hooks).
+Calls:      PostgreSQL (DB_HOST, DB_NAME, DB_USER, DB_PASSWORD env vars),
+            prometheus_client and prometheus_fastapi_instrumentator.
+Flow:       Locust / runner → main.py → PostgreSQL → /metrics → Prometheus → alert
+            rules → operator
+
+NEXUS Sample API — FastAPI service for CI/CD pipeline validation."""
 
 import asyncio
 import hashlib
