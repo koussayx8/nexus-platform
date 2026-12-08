@@ -1,4 +1,20 @@
-"""The act path (spec §4, §6, §7): Proposed -> Gate -> Executing -> Verifying -> terminal.
+"""Act path: moves one Incident from Proposed through Gate, Executing and Verifying
+to a terminal phase.
+
+What:       ActPath.step() moves one Incident by at most one step, from its status
+            and the live cluster. It collects and redacts evidence, asks the
+            Reasoner (or the Rules Engine R1 as fallback), runs the Safety Gate,
+            waits for approval at L2, executes one request, then verifies or
+            compensates.
+Called by:  reconcile.py (Loop.tick), for the act phases. Built once at startup by
+            main.py (ActPath(...)).
+Calls:      evidence.py, redact.py, reasoner_client.py, rules.py, gate.py,
+            approval.py, executor.py, verifier.py, killswitch.py, metrics.py, the
+            recorder package, and the Kubernetes API through kube.py.
+Flow:       reconcile.py → act.py → gate.py → executor.py → verifier.py → terminal
+            phase | fail: Blocked, Escalated, Rejected, Expired or Compensating
+
+The act path (spec §4, §6, §7): Proposed -> Gate -> Executing -> Verifying -> terminal.
 
 One call to ActPath.step() moves one Incident by at most one step, level-triggered: it derives
 the next step from the status and the observed cluster, never from an event. Phases it owns:

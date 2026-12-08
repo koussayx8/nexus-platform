@@ -1,4 +1,15 @@
-"""nexus-operator-config: the admin-owned ConfigMap the operator reads at startup (ADR-019).
+"""Reads the admin-owned ConfigMap nexus-operator-config into one Config object.
+
+What:       Parses and checks every operator setting: poll and reconcile periods,
+            alertmanagerURL, prometheusURL, Reasoner settings, approvalTTL, breaker
+            epoch, Flight Recorder connection keys and the metrics port. A bad or
+            missing value raises ConfigError and the operator does not start.
+Called by:  main.py (start(): config.parse(), at startup).
+Reads:      ConfigMap nexus-system/nexus-operator-config (template:
+            platform/bootstrap-templates/nexus-operator-config.yaml).
+Flow:       main.py start → config.parse() → Config | fail: ConfigError, no start
+
+nexus-operator-config: the admin-owned ConfigMap the operator reads at startup (ADR-019).
 
 Defaults exist only where the spec freezes the value: the 10 s poll and the 5 s reconcile (§4,
 runtime settings) and the 20 s Detected timeout (§7). alertmanagerURL has no frozen value, so it

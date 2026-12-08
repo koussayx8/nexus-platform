@@ -1,4 +1,15 @@
-"""Approval validation for an Incident in AwaitingApproval (spec §7, §9 stage 8, §16A).
+"""Approval check for an Incident in AwaitingApproval: pending, rejected, invalid,
+expired or valid.
+
+What:       Pure functions that compare spec.approval with the stored proposal and
+            the clock, and return one verdict with a reason code. Advisory only:
+            Kyverno K5 and K3 are the real checks. No I/O.
+Called by:  act.py (ActPath, AwaitingApproval phase: approval.check()).
+Calls:      model.py (parse_time) only.
+Flow:       act.py → approval.check() → valid: Gate stages 1-7 again | else:
+            Rejected, Blocked or Expired
+
+Approval validation for an Incident in AwaitingApproval (spec §7, §9 stage 8, §16A).
 
 Pure functions: no I/O, no clock of their own. The result is advisory. The authoritative copies
 are K5 (who may approve, the proposal-hash binding, the expiry ceiling) and K3 (the request is

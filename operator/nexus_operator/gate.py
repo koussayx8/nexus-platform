@@ -1,4 +1,20 @@
-"""Safety Gate stages 1-7 (spec §9, D11): advisory checks in fixed order.
+"""Safety Gate: checks one proposed action in a fixed order (stages 1-7) before NEXUS
+may act.
+
+What:       Runs 7 quick checks on a proposal: valid JSON, action in the catalogue,
+            bounds (1-5 replicas, change of 2 at most), autonomy level, kill switch
+            and circuit breaker, preconditions (no rollout, 2+ Ready pods for a
+            restart), then a server-side dry run. The first failure stops the gate
+            and gives a reason code. It changes nothing.
+Called by:  act.py (ActPath) in the Proposed phase, and again after a valid approval
+            at L2. Built once at startup by main.py (Gate(...)).
+Calls:      proposal.py, catalogue.py, killswitch.py, breaker.py, the Kubernetes API
+            (reads + dry run through mutations.py), and the recorder (one
+            gate_decisions row per stage).
+Flow:       reasoner proposal → act.py → gate.py → pass: executor.py | fail:
+            Incident Blocked (or Escalated for breaker / cool-down)
+
+Safety Gate stages 1-7 (spec §9, D11): advisory checks in fixed order.
 
 Stage 8 (approval validation) is approval.py; at L2 this gate runs stages 4-6 before
 AwaitingApproval and 1-7 again once an approval is valid (the dry-run waits for the approval,

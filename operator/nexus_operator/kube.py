@@ -1,4 +1,18 @@
-"""The operator's own API client, for the poller, the loop and the intake read (ADR-023).
+"""The operator's own Kubernetes API client (reads and Incident status writes).
+
+What:       Small aiohttp client using the in-cluster ServiceAccount token, read
+            again on each request. Lists, gets, creates and status-patches
+            Incidents; reads namespaces, two ConfigMaps, pods, Deployments,
+            ReplicaSets, events, logs and the Argo CD Application. No mutating
+            workload requests here.
+Called by:  main.py (KubeApi(...)), then poller.py, reconcile.py, act.py, gate.py,
+            evidence.py, verifier.py; recorder/audit.py reuses its Credentials.
+Calls:      the Kubernetes API server (HTTPS), with the token and CA from the pod's
+            ServiceAccount mount.
+Flow:       operator module → kube.py → API server | fail: ApiError, Conflict (409),
+            AlreadyExists
+
+The operator's own API client, for the poller, the loop and the intake read (ADR-023).
 
 It uses the operator identity only: the in-cluster ServiceAccount token, read again on every
 request because the kubelet rotates it. Every call it makes is in the staged §11 RBAC:

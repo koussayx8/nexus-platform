@@ -1,4 +1,14 @@
-"""The embedded Rules Engine R1 (spec §16): deterministic proposals from the evidence bundle.
+"""Rules Engine R1: deterministic proposals from the evidence bundle (no model).
+
+What:       Six first-match rules from the four runbooks' Decision sections
+            (rollout, image pull, CPU + latency, latency or hang, ...). Never reads
+            log text. Output is a proposal/v1, checked by the Gate like any other.
+Called by:  act.py (fallback when the Reasoner fails, or reasoner mode rules);
+            reasoner service.py (mode rules); harness r1_regression.py.
+Calls:      nothing.
+Flow:       evidence bundle → rules.propose() → proposal → gate.py
+
+The embedded Rules Engine R1 (spec §16): deterministic proposals from the evidence bundle.
 
 Derived only from the Decision sections of the four in-corpus runbooks; first match wins; it never
 reads log text, so injected text in a log cannot steer it (S6). The output is proposal/v1 and is

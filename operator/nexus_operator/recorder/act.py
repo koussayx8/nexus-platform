@@ -1,4 +1,18 @@
-"""What the act path needs from the recorder beyond the Writer (spec §4, §9, §14; ADR-031).
+"""Recorder parts the act path needs: recent actions, stored proposal, reconnect and
+health probe.
+
+What:       PostgresActRecorder adds two reads to the Writer (recent action rows
+            for the breaker, the stored proposal by Incident uid).
+            ReconnectingRecorder connects on demand and fails closed.
+            health_loop runs SELECT 1 every 30 s to keep recorder_up current.
+Called by:  main.py (ReconnectingRecorder, health_loop at startup); breaker.py and
+            gate.py read through ActRecorder.
+Reads:      Flight Recorder tables actions, incidents, proposals.
+Calls:      recorder/writer.py (PostgresRecorder, connect), metrics.py.
+Flow:       gate.py / breaker.py → recorder/act.py → PostgreSQL | fail:
+            RecorderUnavailable
+
+What the act path needs from the recorder beyond the Writer (spec §4, §9, §14; ADR-031).
 
 The Writer's `count_actions` counts rows per target, and the breaker counts executed actions:
 a restart that evicts three pods is three rows and one action, a denied request changed nothing,
