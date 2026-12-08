@@ -1,5 +1,15 @@
 #!/usr/bin/env python3
-"""Check that every rendered object is admitted by its Application's AppProject (ADR-012).
+"""Checks that every rendered object is allowed by its Application's AppProject.
+
+What:       For each Application: destination namespace, source repositories, and
+            for each object the cluster or namespace resource lists and the
+            object's namespace. Exit 1 on any violation.
+Called by:  .github/scripts/render-apps.sh (after rendering).
+Reads:      <meta>/<app>.app.json, <meta>/<app>.objects.jsonl,
+            <meta>/project.<name>.json.
+Flow:       render-apps.sh → project-check.py → pass | fail: exit 1
+
+Check that every rendered object is admitted by its Application's AppProject (ADR-012).
 
 Reads <meta>/<app>.app.json, <meta>/<app>.objects.jsonl and <meta>/project.<name>.json, as written
 by render-apps.sh. For each Application it checks the destination namespace, the source

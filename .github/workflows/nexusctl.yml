@@ -1,3 +1,12 @@
+# Workflow "nexusctl": ruff, strict mypy and pytest for nexusctl and nexus-client.
+#
+# What:      Lints, type-checks and tests both packages (sanitising, approval
+#            pinning, exit codes, explain-view snapshot).
+# Called by: GitHub Actions: pull requests and pushes to main or dev that touch
+#            nexusctl, libs/nexus-client, platform/crds or this workflow.
+# Calls:     ruff, mypy, pytest.
+# Flow:      PR → nexusctl job → green | fail: red
+#
 name: nexusctl
 
 # Spec §19 "nexusctl" workflow: ruff, mypy (strict) and pytest for nexusctl and nexus-client

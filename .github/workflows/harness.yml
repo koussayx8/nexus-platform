@@ -1,3 +1,14 @@
+# Workflow "harness": lint and offline tests for the harness, runbooks and detectors.
+#
+# What:      harness: ruff and unittest for experiments/harness and bakeoff.
+#            runbooks: runbook lint and the index built twice and compared.
+#            detectors: ruff and tests for experiments/detectors, run twice and
+#            compared.
+# Called by: GitHub Actions: pull requests and pushes to main or dev that touch the
+#            harness, operator modules it imports, runbooks or detectors.
+# Calls:     experiments/harness/rag.py (lint, index via make), unittest, ruff.
+# Flow:      PR → harness / runbooks / detectors jobs → green | fail: red
+#
 name: harness
 
 # M4 harness (T4): lint and offline tests for experiments/harness/. The tests import the operator's

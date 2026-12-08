@@ -1,3 +1,14 @@
+# Workflow "Base image comparison": Trivy counts for three Python base images, side
+# by side.
+#
+# What:      Builds sample-api and the operator on python:3.12-slim, alpine and
+#            distroless, scans each with Trivy and prints HIGH/CRITICAL counts.
+#            Pushes, signs and deploys nothing.
+# Called by: GitHub Actions: workflow_dispatch (by hand) and pull requests to dev
+#            that change this workflow or .github/base-compare/Dockerfile.
+# Calls:     .github/base-compare/Dockerfile (docker build), aquasecurity/trivy-action.
+# Flow:      PR or manual run → compare job → build x3 → Trivy x3 → job summary
+#
 name: Base image comparison
 
 # Non-deploying: builds sample-api and the operator on python:3.12-slim (the deployed base),

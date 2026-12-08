@@ -1,3 +1,16 @@
+# Workflow "NEXUS Reasoner": lint, tests, then build, sign and digest-bump the
+# Reasoner image.
+#
+# What:      test: ruff and unittest. build: multi-arch image, /healthz smoke test,
+#            Trivy scan; on main pushed to ghcr.io. sign: Cosign keyless.
+#            digest-bump: PR into dev for reasoner/k8s/deployment.yaml.
+# Called by: GitHub Actions: push to main and pull requests to main or dev that touch
+#            reasoner/ or the files its image copies (operator modules, bm25.py,
+#            rag.py, runbooks).
+# Calls:     reasoner/Dockerfile, experiments/harness/rag.py,
+#            .github/scripts/bump_digest.py, ghcr.io, Sigstore.
+# Flow:      push → test → build → sign → digest-bump → PR to dev | fail: red
+#
 name: NEXUS Reasoner
 
 # The Reasoner service's pipeline (spec §16, §19; G9): lint, offline unit tests, and the multi-arch
