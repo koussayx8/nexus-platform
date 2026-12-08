@@ -1,4 +1,15 @@
 #!/usr/bin/env bash
+# Creates the bot's token Secrets (Telegram, and GitHub for C8) from local files.
+#
+# What:      Checks the token files (present, not empty, not readable by others),
+#            then creates nexus-bot-telegram and, if the GitHub file exists,
+#            nexus-bot-github, only if absent. Never generates a token.
+# Called by: the owner, by hand, after the platform app has created namespace
+#            nexus-bot.
+# Calls:     kubectl get/create secret.
+# Reads:     ~/.nexus/telegram-bot.token, ~/.nexus/github-machine.token.
+# Flow:      owner → nexus-bot-secrets.sh → Secrets in nexus-bot → bot pod starts
+#
 # nexus-bot-secrets.sh — create the bot's token Secrets (ADR-040 decision 1, build step 8; ADR-041
 # build step 7).
 #

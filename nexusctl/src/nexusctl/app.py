@@ -1,4 +1,18 @@
-"""The Typer app: global options, exit codes, and the four core commands (spec §16A).
+"""nexusctl CLI (Typer): global options and the list, explain, approve and reject
+commands.
+
+What:       Parses options (--context, --kubeconfig, --as, --as-group, --output,
+            --config),
+            builds the Kubernetes-backed IncidentApi and calls the functions in
+            commands/. Maps results to the exit codes in exitcodes.py.
+Called by:  a human: the nexusctl and kubectl-nexus console scripts
+            (nexusctl/pyproject.toml → nexusctl.app:main).
+Calls:      config.py, commands/incidents.py, commands/approvals.py,
+            nexus_client.incidents (KubeIncidentApi), nexus_client.approval.
+Flow:       human command → app.py → commands/*.py → Kubernetes API → printed view
+            and exit code
+
+The Typer app: global options, exit codes, and the four core commands (spec §16A).
 
 Commands are thin: they build the Kubernetes-backed API and call the functions in commands/.
 `_api_factory`, `_prompt` and `_now` are the seams the tests replace.

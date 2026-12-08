@@ -1,5 +1,14 @@
 """Plain-text views: the explain view, the approval prompt and the incident table.
 
+What:       Prints trusted fields (names, enums, gate and verification verdicts)
+            first, then model and evidence text in labelled boxes. Every value goes
+            through sanitize().
+Called by:  commands/incidents.py, commands/approvals.py.
+Calls:      render/sanitize.py, render/injection.py, nexus_client.models.
+Flow:       Incident → views.py → text → terminal
+
+Plain-text views: the explain view, the approval prompt and the incident table.
+
 Trusted fields (identifiers and enum values the API server validates, admission-stamped
 approval fields, the operator's gate/execution/verification verdicts) come first. Everything
 derived from model output or evidence follows in labelled boxes. Every value is passed through

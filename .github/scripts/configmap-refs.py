@@ -1,5 +1,17 @@
 #!/usr/bin/env python3
-"""configmap-refs.py — every ConfigMap an Application's workloads reference exists in its render.
+"""Checks that every ConfigMap a rendered Application's workloads use exists in its
+render.
+
+What:       Reads the <app>.objects.jsonl files and compares ConfigMap names used
+            by volumes, envFrom and valueFrom with the ConfigMaps rendered (plus a
+            fixed list made outside Git). Exit 0 all found, 1 missing, 2 usage.
+Called by:  .github/scripts/repo-checks.sh (step 15); tested by
+            scripts/tests/configmap-refs.sh.
+Reads:      the render meta directory written by render-apps.sh.
+Flow:       render-apps.sh → configmap-refs.py → pass | fail: exit 1, repo-checks
+            red
+
+configmap-refs.py — every ConfigMap an Application's workloads reference exists in its render.
 
 Usage: configmap-refs.py <render meta dir>   (the <app>.objects.jsonl files render-apps.sh writes)
 

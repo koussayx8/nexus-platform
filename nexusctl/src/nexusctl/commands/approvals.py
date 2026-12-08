@@ -1,4 +1,16 @@
-"""approve and reject (spec §16A, MUST; D22).
+"""nexusctl approve and reject: writes spec.approval pinned to what the human saw.
+
+What:       Shows the approval prompt, requires the human to type the target name,
+            re-reads the Incident, aborts if the proposal hash changed, then
+            patches spec.approval with the resourceVersion. Admission (RBAC, K5,
+            CRD rules) decides; nexusctl prints the answer.
+Called by:  app.py (approve_cmd and reject_cmd → run_decide()).
+Calls:      nexus_client.incidents (get, patch_approval), nexus_client.approval
+            (build_approval), render/views.py, render/sanitize.py, exitcodes.py.
+Flow:       nexusctl approve → approvals.py → Incident patch → API server →
+            Kyverno K5 | fail: exit 2 denied, 4 stale or conflict, 5 wrong phase
+
+approve and reject (spec §16A, MUST; D22).
 
 What you see is what you approve: the values shown are the values pinned. Nothing is written
 without the Approver typing the target name; the Incident is re-read just before the write, and

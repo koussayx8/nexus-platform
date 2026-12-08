@@ -1,4 +1,14 @@
-"""Arm configurations (spec sections 16, 20).
+"""Reasoner arm settings R0-R3 and which experiment phase each arm may run in.
+
+What:       arm_config() returns one arm's mode and model id; arms_for_phase() is the
+            only way to list the arms allowed in a phase. Model ids live here and
+            are recorded with each proposal.
+Called by:  batch.py; scripts/export-results.py; scripts/r3-check.sh (inline
+            Python).
+Calls:      nothing.
+Flow:       batch.py cell → arms.arm_config() → operator Reasoner settings for the run
+
+Arm configurations (spec sections 16, 20).
 
 Reasoner arms R0-R3 as frozen in the spec, and nothing else: the Haiku arm (H1) and the effort
 sweep, kept in scope on 2026-11-02, were cut on 2026-11-12 (TASKS.md decisions D3 and D10). D10's

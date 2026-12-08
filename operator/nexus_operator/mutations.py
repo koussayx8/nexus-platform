@@ -1,4 +1,14 @@
-"""The operator's two mutating requests, Scale and Eviction (spec §9, §14).
+"""The two mutating requests the operator may send: Scale and Eviction.
+
+What:       Builds the scale patch and the pod eviction and sends them through the
+            recorder's AuditedClient, which returns the Audit-Id and does not raise
+            on a 4xx. dry_run sends the same request with dryRun=All.
+Called by:  executor.py (real requests), gate.py (stage 7 dry run), act.py
+            (compensation preview). Built once at startup by main.py.
+Calls:      recorder/audit.py (AuditedClient) → Kubernetes API server.
+Flow:       executor.py / gate.py → mutations.py → API server → RBAC → Kyverno → PDB
+
+The operator's two mutating requests, Scale and Eviction (spec §9, §14).
 
 They go through the recorder package's AuditedClient, which returns the API server's Audit-Id and
 never raises on a 4xx: a denial by RBAC, Kyverno or the PDB is an outcome to record. Nothing else

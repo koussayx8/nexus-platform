@@ -1,4 +1,15 @@
 #!/usr/bin/env bash
+# Creates the Flight Recorder DB Secrets from local files (mutation script).
+#
+# What:      Generates or reuses the four password files in ~/.nexus/ and creates the
+#            Secrets only if absent: the DB Secret, the operator's writer Secret and
+#            Grafana's reader Secret.
+# Called by: scripts/bootstrap.sh (step f3), or the owner by hand.
+# Calls:     kubectl get/create secret.
+# Reads:     ~/.nexus/flight-recorder-* (created here if missing).
+# Flow:      bootstrap.sh → flight-recorder-secrets.sh → Secrets in nexus-system and
+#            monitoring
+#
 # flight-recorder-secrets.sh — create the Flight Recorder DB Secrets (spec §14; ADR-031).
 #
 # A mutation script, like dependency-db-secrets.sh and bootstrap.sh, which calls it after step f2:

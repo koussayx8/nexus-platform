@@ -1,4 +1,21 @@
 #!/usr/bin/env bash
+# Builds the full NEXUS platform on an empty k3s node, step by step (mutation
+# script).
+#
+# What:      Installs k3s and Argo CD at pinned versions, creates the monitoring
+#            Secrets, applies the AppProject and the root Application, creates the
+#            DB Secrets, the kill switch and the operator config, waits for every
+#            Application, then runs verify-state.sh. --plan prints every command and
+#            runs nothing.
+# Called by: the cluster admin, by hand: scripts/bootstrap.sh [--plan]. Never by an
+#            agent.
+# Calls:     curl (k3s, Argo CD), sudo steps, kubectl, git show origin/main,
+#            scripts/dependency-db-secrets.sh, scripts/flight-recorder-secrets.sh,
+#            platform/bootstrap-templates/*, scripts/lib/apps-stable.jq,
+#            scripts/verify-state.sh.
+# Flow:      admin → bootstrap.sh → k3s → Argo CD → root app → all apps synced →
+#            verify-state.sh | fail: fatal, stops at that step
+#
 # bootstrap.sh — empty k3s to full NEXUS platform (spec §25, ADR-014, ADR-019).
 #
 # This is a mutation script, categorically different from capture-state.sh/verify-state.sh: it

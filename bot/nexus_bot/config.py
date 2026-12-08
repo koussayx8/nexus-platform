@@ -1,4 +1,16 @@
-"""Configuration: one YAML file (a ConfigMap in Git) and one token file (a Secret outside Git).
+"""Bot configuration: one YAML file (ConfigMap) and the Telegram token file (Secret).
+
+What:       Parses the allowlist (Telegram user ID → approver username), approver
+            group, namespaces, poll interval, catch-up window and repository links,
+            and reads the token from a file. The token is never in an environment
+            variable, a log line or repr.
+Called by:  main.py (load() at startup).
+Reads:      /etc/nexus-bot/config.yaml (ConfigMap in bot/k8s/configmap.yaml) and
+            /var/run/secrets/nexus-bot/telegram/token (Secret made by
+            scripts/nexus-bot-secrets.sh).
+Flow:       main.py start → config.load() → Config | fail: ConfigError, exit
+
+Configuration: one YAML file (a ConfigMap in Git) and one token file (a Secret outside Git).
 
 The token is read from a file, never from an environment variable or argv, and never appears in
 a log line or an error message. `Config.__repr__` leaves it out.

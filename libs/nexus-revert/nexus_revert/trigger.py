@@ -1,4 +1,14 @@
-"""Which Incidents ask for a revert pull request, and the commit they name (ADR-041 "Commit
+"""Finds which Incidents ask for a revert PR and the commit SHA they name.
+
+What:       request_for() reads the raw Incident: phase Escalated, action escalate,
+            recommendation kind git_revert, a Deployment target in the config map.
+            named_commit() takes the SHA only when recommendation.detail holds
+            exactly one 40-hex token (else rule A1: the newest overlay commit).
+Called by:  service.py (request_for), revert.py and template.py (Request type).
+Calls:      config.py (Target).
+Flow:       raw Incident → trigger.py → Request → revert.py
+
+Which Incidents ask for a revert pull request, and the commit they name (ADR-041 "Commit
 validation", input and "Where the candidate comes from").
 
 Read from the raw Incident: the client model drops `status.proposal.recommendation`.

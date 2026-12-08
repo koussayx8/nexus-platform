@@ -1,4 +1,15 @@
-"""Operator metrics (U3, G3): counters and gauges in the Prometheus text format, no new dependency.
+"""Operator metrics: counters and gauges served in Prometheus text format on /metrics.
+
+What:       A small registry (no extra library) for incidents, gate decisions,
+            actions, recorder health, redactions and Reasoner calls, and an aiohttp
+            server on metricsPort (default 9102).
+Called by:  main.py (serve() at startup); counters are bumped by act.py and
+            recorder/act.py.
+Calls:      aiohttp web server. Scraped by Prometheus through
+            platform/observability/monitors/nexus-operator-servicemonitor.yaml.
+Flow:       operator code → metrics.py counters → /metrics → Prometheus
+
+Operator metrics (U3, G3): counters and gauges in the Prometheus text format, no new dependency.
 
 Served by aiohttp on metricsPort (default 9102) at /metrics; the ServiceMonitor is
 platform/observability/monitors/nexus-operator-servicemonitor.yaml. Names (proposed in ADR-034,

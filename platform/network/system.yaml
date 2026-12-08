@@ -1,3 +1,14 @@
+# NetworkPolicies for nexus-system: operator and Flight Recorder DB traffic.
+#
+# What:      Operator in: Prometheus on 8080 and 9102. Operator out: DNS, API server,
+#            Prometheus 9090, Alertmanager 9093, Reasoner 8080, Flight Recorder
+#            5432. Flight Recorder DB in: operator and Grafana on 5432.
+# Called by: the cluster's NetworkPolicy enforcement (k3s), on each connection.
+# Calls:     nothing.
+# Flow:      operator → API server / Prometheus / Alertmanager / Reasoner / DB →
+#            allowed | any other: dropped
+# Deployed:  by the Argo CD "platform" app (platform/m3-live → ../network).
+#
 # NetworkPolicies for nexus-system (spec §18, ADR-033). Operator and Flight Recorder DB.
 # Labels: nexus-operator (operator/k8s), flight-recorder-db (task 1 manifests, assumed).
 ---

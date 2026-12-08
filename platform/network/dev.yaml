@@ -1,3 +1,12 @@
+# NetworkPolicies for nexus-dev: default deny, then sample-api ingress and egress.
+#
+# What:      sample-api accepts TCP 8000 only from Locust (nexus-load) and Prometheus
+#            (monitoring); it may reach only DNS and dependency-db:5432.
+# Called by: the cluster's NetworkPolicy enforcement (k3s), on each connection.
+# Calls:     nothing.
+# Flow:      Locust / Prometheus → sample-api:8000 → allowed | any other: dropped
+# Deployed:  by the Argo CD "platform" app (platform/m3-live → ../network).
+#
 # NetworkPolicies for nexus-dev (spec §18, ADR-033). sample-api.
 ---
 # Starting point for every NEXUS namespace: nothing in, nothing out until a policy below allows it.

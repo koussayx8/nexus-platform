@@ -1,4 +1,14 @@
-"""Names, phases and time helpers shared by the poller and the reconciler (spec §7, §8)."""
+"""Shared names and helpers: Incident group/version/plural, phases, labels, time.
+
+What:       Constants (CRD names, namespace, labels, target namespaces, terminal
+            phases) and time helpers (now, parse_time, iso, is_terminal).
+Called by:  most operator modules (poller.py, reconcile.py, act.py, kube.py, ...),
+            bot (config.py, richtext.py), nexusctl render/views.py, the harness
+            (batch.py, gate.py, operator_lib.py).
+Calls:      nothing (standard library only).
+Flow:       caller → model.py constants / helpers
+
+Names, phases and time helpers shared by the poller and the reconciler (spec §7, §8)."""
 
 import datetime
 import re

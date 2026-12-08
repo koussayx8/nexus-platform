@@ -1,4 +1,19 @@
-"""Rewrite one image digest in a manifest, for the digest-bump pull request (spec §19).
+"""Rewrites one image digest in a manifest, so a new image can reach the cluster
+through Git.
+
+What:       Replaces the old sha256 digest of one image with the new one, in one
+            file. Exactly one match is required; zero or two matches = error (no
+            silent no-op).
+Called by:  the digest-bump job in .github/workflows/ci.yml, operator.yml,
+            reasoner.yml and bot.yml, after build and sign, on a push to main.
+            Can also be run by hand:  bump_digest.py <file> <image> <sha256:digest>
+Writes:     overlays/dev/kustomization.yaml (sample-api) or the Deployment of the
+            operator, Reasoner or bot.
+Flow:       CI build → cosign sign → bump_digest.py → commit on branch
+            digest-bump/... → PR to dev (human merges) → main →
+            experiment/dev-state → Argo CD syncs nexus-dev
+
+Rewrite one image digest in a manifest, for the digest-bump pull request (spec §19).
 
     bump_digest.py <file> <image> <sha256:digest>
 

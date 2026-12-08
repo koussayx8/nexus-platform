@@ -1,4 +1,16 @@
-"""The versioned prompt (spec section 15, phase 5): identical across model arms.
+"""Versioned prompt builder: turns the bundle, runbook chunks and catalogue into two
+strings.
+
+What:       build() returns (system, user) from the bundle, retrieved chunks,
+            catalogue and level only, so all model arms get the same prompt. Bundle
+            text is fenced as data. plan() cuts the log excerpt to fit the
+            provider's token limit.
+Called by:  service.py (mode llm); adapter.py (PROPOSAL_SCHEMA). Also
+            experiments/calibration/prompt_ratio.py.
+Calls:      nexus_operator.catalogue.
+Flow:       service.py → prompt.py → (system, user) → adapter.py | fail: TooLarge
+
+The versioned prompt (spec section 15, phase 5): identical across model arms.
 
 build() depends only on the bundle, the retrieved chunks, the catalogue and the level. It takes no
 arm, model, provider or effort argument, so it cannot differ between arms; the adapter only

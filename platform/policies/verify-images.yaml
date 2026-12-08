@@ -1,3 +1,13 @@
+# Kyverno verifyImages for NEXUS images: keyless Cosign check, audit only.
+#
+# What:      Checks that each NEXUS image in a Pod was signed by a NEXUS GitHub
+#            Actions workflow on refs/heads/main. Audit mode with failurePolicy
+#            Ignore: a failure is reported, never blocks.
+# Called by: the Kyverno admission webhook, on each Pod CREATE or UPDATE.
+# Calls:     the image registry (ghcr.io) and the Sigstore transparency log.
+# Flow:      Pod create → Kyverno verifyImages → report (pass or fail), Pod allowed
+# Deployed:  by the Argo CD "platform" app (platform/m3-live → ../policies).
+#
 # verifyImages for NEXUS images (spec §19 "SHOULD, in Audit mode first"; ADR-017). Keyless Cosign:
 # the signer must be a NEXUS workflow on refs/heads/main, issued by GitHub Actions. Audit only: a
 # failed verification is reported, never blocks (failurePolicy Ignore, failureAction Audit), so

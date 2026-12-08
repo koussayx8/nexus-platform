@@ -1,4 +1,15 @@
-"""The Action Catalogue (spec §9), frozen: four entries, and the only actions a proposal may name.
+"""Action Catalogue: the four actions a proposal may name, with their limits.
+
+What:       Frozen list: restart_workload, scale_deployment, escalate, no_action,
+            each with its verification criteria and compensation. Also the replica
+            bounds (1-5, step 2 at most), fault classes and recommendation kinds.
+Called by:  proposal.py, gate.py, act.py; the reasoner image (prompt.py); the harness
+            (operator_lib.py, metrics.py, rag.py, reasoner_client.py);
+            experiments/bakeoff/bakeoff.py; scripts/reconcile-audit.py.
+Calls:      nothing (constants only).
+Flow:       proposal → proposal.py / gate.py read the catalogue → allowed or refused
+
+The Action Catalogue (spec §9), frozen: four entries, and the only actions a proposal may name.
 
 Verification criteria and compensation belong here, never to the Reasoner. The proposal's
 expectedEffect and confidence are recorded and never read by any decision.

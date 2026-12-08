@@ -1,4 +1,16 @@
-"""The Alert Poller: Alertmanager alerts -> Incident CRs (spec §4; plan M1b-8 rev 3 §1.1).
+"""Alert Poller: turns firing Alertmanager alerts into Incident CRs, one per episode.
+
+What:       Every alertPollSeconds it GETs active alerts, keeps those with a valid
+            nexus_target label, dedupes by (fingerprint, startsAt) against existing
+            Incidents, and creates new ones in nexus-system. It also reads the kill
+            switch each poll and logs changes.
+Called by:  main.py (Poller(...).run() as a task at startup).
+Calls:      Alertmanager /api/v2/alerts, kube.py (list and create Incidents, get
+            the kill switch ConfigMap), killswitch.py.
+Flow:       Prometheus rule fires → Alertmanager → poller.py → Incident CR →
+            reconcile.py | fail: 409 AlreadyExists = already created
+
+The Alert Poller: Alertmanager alerts -> Incident CRs (spec §4; plan M1b-8 rev 3 §1.1).
 
 Every alertPollSeconds: GET /api/v2/alerts (active, not silenced, not inhibited).
 

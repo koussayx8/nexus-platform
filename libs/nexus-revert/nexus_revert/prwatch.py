@@ -1,4 +1,13 @@
-"""Merge recognition by polling (ADR-041 decision 10, "Merge recognition and the C8 metric").
+"""Watches opened revert pull requests until merged, closed or 24 hours old.
+
+What:       Polls each tracked pull request and reports "merged by <login>, merge
+            commit <sha>", "closed, not merged", or a 24 h note. After a restart it
+            finds open PRs again by author and branch prefix; no state file.
+Called by:  service.py (MergeWatch.track, recover, tick).
+Calls:      github.py (open_pulls, get_pull), nexusctl.render.sanitize.
+Flow:       service.py → prwatch.py → GitHub API → notice → bot chat / log
+
+Merge recognition by polling (ADR-041 decision 10, "Merge recognition and the C8 metric").
 
 The owner merges; the bot only notices. Merged: "merged by <login>, merge commit <sha>". Closed:
 "closed, not merged". After 24 hours: one line, and the pull request stays open. A restart finds

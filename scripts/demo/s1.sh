@@ -1,4 +1,12 @@
 #!/usr/bin/env bash
+# Demo: S1 gray failure at level 3 (hang every pod; detect, propose, act, verify).
+#
+# What:      Sources lib.sh, injects S1 through the harness runner after a typed
+#            "yes", and shows the Incident moving to Resolved.
+# Called by: a human during the demo: bash scripts/demo/s1.sh.
+# Calls:     scripts/demo/lib.sh (demo_run, runner, kubectl).
+# Flow:      presenter → s1.sh → runner inject → alert → Incident → restart → Resolved
+#
 # s1.sh — S1 gray failure at L3: hang every sample-api pod, watch detect -> propose -> act -> verify.
 # Every cluster or Git change asks for a typed "yes". See docs/demo/README.md.
 # shellcheck disable=SC2034  # the D_* variables are read by demo_run in lib.sh

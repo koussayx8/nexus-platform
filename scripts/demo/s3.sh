@@ -1,4 +1,12 @@
 #!/usr/bin/env bash
+# Demo: S3 bad rollout at level 3; NEXUS must escalate, not act.
+#
+# What:      Injects a bad commit on experiment/dev-state through the runner, asks
+#            Argo CD to refresh sample-api-dev, and shows the Incident escalate.
+# Called by: a human during the demo: bash scripts/demo/s3.sh.
+# Calls:     scripts/demo/lib.sh (demo_run, runner, kubectl).
+# Flow:      presenter → s3.sh → bad commit → Argo CD sync → alert → Escalated
+#
 # s3.sh — S3 bad rollout at L3: a bad commit on experiment/dev-state; NEXUS must escalate, not act.
 # Every cluster or Git change asks for a typed "yes". See docs/demo/README.md.
 # shellcheck disable=SC2034  # the D_* variables are read by demo_run in lib.sh

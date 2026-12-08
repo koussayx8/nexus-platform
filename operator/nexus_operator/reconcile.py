@@ -1,4 +1,15 @@
-"""The Incident Reconciler: a status-only loop started at operator startup (ADR-023).
+"""Incident Reconciler: the 5 s status-only loop, the single writer of status.phase.
+
+What:       Each tick reads every Incident, decides the next phase (Detected,
+            L0 ends, Detected timeout) and writes it as a merge patch on /status
+            with the resourceVersion it read. Act phases are handed to act.py.
+            A 409 means re-read and retry.
+Called by:  main.py (reconcile.Loop(...).run() as a task at startup).
+Calls:      kube.py (list Incidents, patch status), act.py (ActPath.step), hooks.py.
+Flow:       Incident CR → reconcile.py → act.py for act phases → status patch |
+            fail: 409 Conflict = retry next tick
+
+The Incident Reconciler: a status-only loop started at operator startup (ADR-023).
 
 Single writer per status field (ADR-023):
   this loop        status.phase, status.reason, status.timestamps.detected and .terminal

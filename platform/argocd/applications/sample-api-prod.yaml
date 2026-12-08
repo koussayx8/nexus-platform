@@ -1,3 +1,12 @@
+# Argo CD Application "sample-api-prod": sample-api in nexus-prod, from main.
+#
+# What:      Syncs overlays/prod from main into nexus-prod, with automated sync,
+#            prune and selfHeal.
+# Called by: the Argo CD application controller (child of the root Application).
+# Calls:     overlays/prod on main.
+# Flow:      Git main → this Application → nexus-prod
+# Deployed:  by the Argo CD "root" app (platform/argocd/root.yaml).
+#
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:

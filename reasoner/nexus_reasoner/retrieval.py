@@ -1,4 +1,13 @@
-"""Query builder and BM25 retriever over the baked index (spec section 15, phases 3 and 4).
+"""Runbook retriever: builds the query and runs BM25 over the baked index.
+
+What:       Loads the index artifact once, checks its corpus hash, and returns the
+            top runbook chunks for a bundle. Uses the harness's bm25.py unchanged.
+Called by:  __main__.py (Retriever.load) and service.py (retrieve, mode llm).
+Reads:      the index baked into the image at /app/index (reasoner/Dockerfile).
+Calls:      experiments/harness/bm25.py.
+Flow:       service.py → retrieval.py → bm25.py → chunks → prompt.py
+
+Query builder and BM25 retriever over the baked index (spec section 15, phases 3 and 4).
 
 bm25.py is the harness's, unchanged: one implementation for offline evaluation and the service.
 The index artifact is loaded once and its corpus hash verified against its chunks; /healthz

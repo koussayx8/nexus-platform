@@ -1,3 +1,17 @@
+# Workflow "containment": the containment matrix, its Kyverno CLI replay, Phase B
+# and R0 tests.
+#
+# What:      Installs the checksum-verified Kyverno CLI, runs the containment unit
+#            tests (matrix and replay), the Phase B replay of R0's proposals on
+#            fixtures, and the Reasoner's adversarial-generator tests. Offline.
+# Called by: GitHub Actions: pull requests and pushes to main or dev that touch
+#            experiments/containment, platform/policies, platform/rbac, the
+#            Reasoner's adversarial.py or service.py, or the operator's catalogue.py
+#            or proposal.py.
+# Calls:     experiments/containment (unittest, phase_b), reasoner/tests
+#            (test_adversarial.py), the Kyverno CLI.
+# Flow:      PR → containment job → tests pass: green | fail: red
+#
 name: containment
 
 # G11 and G15: the containment matrix (630 declared verdicts) and its replay through the Kyverno CLI,

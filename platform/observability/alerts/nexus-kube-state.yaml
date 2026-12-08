@@ -1,3 +1,16 @@
+# PrometheusRule nexus-kube-state: NexusRolloutStuck and NexusCrashLooping alerts.
+#
+# What:      Fires when a Deployment in nexus-dev or nexus-prod has unavailable
+#            replicas for 3 min, or a pod container waits in CrashLoopBackOff,
+#            with nexus_target "<namespace>/<deployment>".
+# Called by: Prometheus (loaded by the Prometheus Operator), evaluated every rule
+#            interval.
+# Reads:     kube-state-metrics series in Prometheus.
+# Flow:      kube-state-metrics → this rule → Alertmanager → operator poller.py →
+#            Incident
+# Deployed:  by the Argo CD "observability" app (platform/observability/config →
+#            ../alerts).
+#
 # NEXUS kube-state-metrics alerts (spec §3, G6): NexusRolloutStuck (S3) and NexusCrashLooping (S3
 # variants). Same contract as the four anomaly alerts (ADR-024, ADR-025): nexus_target is
 # "<namespace>/<deployment>", and the namespace label equals the target's namespace, which is what

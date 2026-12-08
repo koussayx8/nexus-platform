@@ -1,4 +1,14 @@
 #!/usr/bin/env bash
+# Demo: S1 at level 2, the repair waits for a human approval (phone or nexusctl).
+#
+# What:      Sets level 2 through Git (the reset), injects S1, and at
+#            AwaitingApproval offers the approval by the Telegram bot or nexusctl.
+#            Typed "yes" before every change.
+# Called by: a human during the demo: bash scripts/demo/l2.sh.
+# Calls:     scripts/demo/lib.sh (demo_run, runner, kubectl, nexusctl).
+# Flow:      presenter → l2.sh → lib.sh → runner inject → AwaitingApproval → approve →
+#            repair
+#
 # l2.sh — S1 at L2: the same fault, but the fix waits for a human approval (K5): from the phone
 # (Telegram bot, the first option) or with nexusctl.
 # Sets level 2 through Git (the reset), injects S1, and at AwaitingApproval offers the approval: type phone or yes.

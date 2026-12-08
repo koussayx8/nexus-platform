@@ -1,4 +1,16 @@
-"""Git, run defensively (ADR-041 "Commit validation", last paragraph).
+"""Runs git safely for C8: no shell, no user config, no hooks, token only in an env
+header.
+
+What:       SubprocessGit runs the system git in one scratch directory with system
+            and global config off, no hooks or prompts, https only. For a push the
+            token goes in an extraHeader through GIT_CONFIG_* variables, scoped to
+            the fork URL.
+Called by:  revert.py (prepare, push) and service.py; built by
+            bot/nexus_bot/main.py and main.py (SubprocessGit()).
+Calls:      the git binary (clone, revert, push).
+Flow:       revert.py → gitcmd.py → git → GitHub fork | fail: GitError
+
+Git, run defensively (ADR-041 "Commit validation", last paragraph).
 
 Every call runs the system `git` with no shell, in one scratch directory, with no system or global
 config, no hooks, no submodules, no prompts, no credential helper, and only https (plus file:// when

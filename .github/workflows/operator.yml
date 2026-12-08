@@ -1,3 +1,16 @@
+# Workflow "NEXUS Operator": lint, unit tests, then build, sign and digest-bump the
+# operator image.
+#
+# What:      lint (ruff check and format), test (pytest unit tests). build:
+#            multi-arch image, Trivy scan; on main pushed to ghcr.io and scanned by
+#            digest. sign: Cosign keyless. digest-bump: PR into dev for
+#            operator/k8s/deployment.yaml.
+# Called by: GitHub Actions: push to main and pull requests to main or dev that touch
+#            operator/ or this workflow.
+# Calls:     operator/Dockerfile, .github/scripts/bump_digest.py, ghcr.io, Sigstore.
+# Flow:      push → lint → test → build → sign → digest-bump → PR to dev | fail:
+#            red, nothing pushed
+#
 name: NEXUS Operator
 
 # The operator's pipeline (spec §19; M1b-8, ADR-025): lint, unit tests, image build and Trivy

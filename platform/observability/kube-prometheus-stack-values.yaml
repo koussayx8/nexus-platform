@@ -1,3 +1,14 @@
+# Helm values for kube-prometheus-stack (Prometheus, Alertmanager, Grafana) on k3s.
+#
+# What:      The single values source for the chart: turns off control-plane
+#            monitors k3s does not need, and sets Prometheus Operator, Prometheus,
+#            Alertmanager (route, receivers) and Grafana settings.
+# Called by: Helm, when Argo CD renders kube-prometheus-stack for the observability
+#            app (first valueFiles entry).
+# Calls:     nothing.
+# Flow:      Git → observability Application → Helm render → monitoring namespace
+# Deployed:  by the Argo CD "observability" app (Helm values).
+#
 # kube-prometheus-stack 86.2.2 values for the `observability` Application (ADR-016).
 # The single values source: the Application references this file from Git; no inline values.
 

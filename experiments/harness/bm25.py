@@ -1,4 +1,16 @@
-"""BM25 Okapi over the runbooks (spec section 15, phases 2 to 4). Deterministic, no
+"""BM25 runbook search: Markdown chunking, index build and top-3 retrieval.
+
+What:       Strips Markdown, chunks each runbook at second-level headings (keeps
+            Decision and Action sections whole), builds a BM25 index (k1 1.5,
+            b 0.75) with a corpus hash, and returns the top 3 chunks above a score
+            floor. No hit is no_runbook.
+Called by:  rag.py (index build, eval); reasoner/nexus_reasoner/retrieval.py (copied
+            into the reasoner image); experiments/bakeoff/bakeoff.py;
+            experiments/calibration/prompt_ratio.py.
+Reads:      runbooks/*.md (through rag.py), or a built index artifact.
+Flow:       runbooks/ → bm25.py index → query from bundle → top chunks → prompt
+
+BM25 Okapi over the runbooks (spec section 15, phases 2 to 4). Deterministic, no
 dependency, no vector store. k1 = 1.5, b = 0.75.
 
 Ingestion: strip Markdown syntax, keep Kubernetes tokens (CrashLoopBackOff, OOMKilled)

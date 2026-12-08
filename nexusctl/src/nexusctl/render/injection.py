@@ -1,4 +1,13 @@
-"""Instruction-like phrase heuristics (spec §16A explain view).
+"""Flags text that looks like an instruction (prompt-injection hint for the human).
+
+What:       looks_like_instruction() matches phrases such as "ignore previous" or
+            "approve this"; count_flagged() counts them. A display warning only;
+            no decision reads it.
+Called by:  render/views.py (explain view); bot/nexus_bot/richtext.py.
+Calls:      nothing (re only).
+Flow:       untrusted text → injection.py → warning line in the view
+
+Instruction-like phrase heuristics (spec §16A explain view).
 
 A display aid: the flag warns the Approver, and it never influences any decision, gate or
 policy. Matching is deliberately generous; a false positive costs a warning line.

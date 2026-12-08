@@ -1,4 +1,18 @@
 #!/usr/bin/env bash
+# The required repo check: secrets scan, kustomize and kubeconform, Application
+# render, tests.
+#
+# What:       Runs the numbered steps listed below: GitLeaks, kustomize build of every
+#             kustomization, kubeconform, render-apps.sh, promtool, shellcheck,
+#             pinned actions, offline tests (jq, verify-state, bump_digest,
+#             ignoreDifferences, configmap refs, forward-merge check, ...).
+# Called by:  the repo-checks job in .github/workflows/repo-checks.yml
+#             (bash .github/scripts/repo-checks.sh "$RANGE").
+# Calls:      gitleaks, kustomize, kubeconform, helm, promtool, shellcheck,
+#             render-apps.sh, configmap-refs.py, scripts/tests/*.
+# Flow:       PR → repo-checks.yml → repo-checks.sh → all pass: green | any fail:
+#             red
+#
 # repo-checks.sh — the required check on every pull request to main and dev (ADR-012).
 #
 #   1. GitLeaks over the given commit range, and over the committed tree at HEAD.

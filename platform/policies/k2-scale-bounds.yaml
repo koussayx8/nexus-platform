@@ -1,3 +1,16 @@
+# K2 scale bounds: refuses a NEXUS scale outside 1-5 replicas or a change of more
+# than 2.
+#
+# What:      Kyverno denies a Deployment scale by a NEXUS account when the new
+#            replicas are below 1 or above 5, or differ from the old value by more
+#            than 2. A missing replicas key counts as 0.
+# Called by: the Kyverno admission webhook, on each scale UPDATE (failurePolicy:
+#            Fail).
+# Reads:     the request's old and new Scale objects.
+# Flow:      operator scale → API server → Kyverno K2 → in bounds: allowed | else:
+#            denied
+# Deployed:  by the Argo CD "platform" app (platform/m3-live → ../policies).
+#
 # K2 nexus-scale-bounds (spec §11). Deny a scale outside [1, 5], or one that differs from the old
 # value by more than 2. Tests: platform/policies/tests/k2.
 # `replicas` is omitempty in autoscaling/v1 Scale: a scale to 0 (or from 0) reaches admission with

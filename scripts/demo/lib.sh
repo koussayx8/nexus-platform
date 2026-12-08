@@ -1,4 +1,16 @@
 #!/usr/bin/env bash
+# Shared helpers for the live demo scripts: pre-check, typed confirmation, live view.
+#
+# What:      Functions for the demo scripts: tool checks, preflight, typed "yes"
+#            before each step, wait for Ready, settle, the live Incident and alert
+#            view, and the reset to a baseline. Cluster and Git changes go through
+#            the harness runner or one named kubectl/nexusctl call.
+# Called by: sourced by scripts/demo/s1.sh, s3.sh, s5.sh, s6.sh, l2.sh, denied.sh and
+#            prepare.sh; tested by scripts/tests/demo-scripts.sh.
+# Calls:     experiments/harness/runner.py (NEXUS_DEMO_RUNNER), kubectl, jq, curl
+#            (Locust), git, nexusctl.
+# Flow:      demo script → lib.sh → runner / kubectl → cluster | fail: die, stop
+#
 # lib.sh — shared helpers for the live demo scripts (s1.sh s3.sh s5.sh s6.sh l2.sh denied.sh).
 # Sourced, not executed. See docs/demo/README.md. Built on experiments/harness/runner.py (ADR-047):
 # the scripts add the pre-check, the typed confirmation and the live view; every cluster or Git

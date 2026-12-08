@@ -1,4 +1,18 @@
-"""Kopf wiring for the NEXUS Operator (spec §4 runtime settings; ADR-023; ADR-025).
+"""Kopf entry point: logs in, reads config, builds every part and starts the loops.
+
+What:       Kopf handlers for login, startup, cleanup, Incident create (intake sets
+            status.autonomyLevel) and the liveness probe. Startup builds the API
+            client, recorder, Gate, ActPath, Reconciler Loop, Alert Poller and
+            metrics server, and starts them as tasks.
+Called by:  kopf run -m nexus_operator.main, the container command of the operator
+            Deployment (operator/Dockerfile, operator/k8s).
+Calls:      config.py, kube.py, poller.py, reconcile.py, act.py, gate.py,
+            executor.py, verifier.py, evidence.py, reasoner_client.py, mutations.py,
+            metrics.py, the recorder package.
+Flow:       kopf run → main.py start → poller + reconcile loop + metrics |
+            fail: config error or no token = operator stops
+
+Kopf wiring for the NEXUS Operator (spec §4 runtime settings; ADR-023; ADR-025).
 
 Run as:
   kopf run --standalone --namespace nexus-system \

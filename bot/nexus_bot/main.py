@@ -1,4 +1,17 @@
-"""The bot's loops: the Telegram long poll (updates), the Incident scan (pushes) and C8, the revert
+"""Bot entry point: starts the Telegram long poll, the Incident push scan and C8.
+
+What:       Loads the config, builds the Telegram client, Reader, Approver and
+            Pusher, starts the push loop (and the C8 revert loop when its config
+            and token are present) in threads, then runs the getUpdates loop.
+            Logs IDs and outcomes, never message text or tokens.
+Called by:  python -m nexus_bot.main, the ENTRYPOINT in bot/Dockerfile (bot
+            Deployment in bot/k8s).
+Calls:      config.py, telegram.py, auth.py, commands.py, decide.py, push.py,
+            kube.py, payload.py, nexus_revert (config, service).
+Flow:       container start → main.py → poll / push / c8 loops → Telegram API and
+            Kubernetes API | fail: config error = exit
+
+The bot's loops: the Telegram long poll (updates), the Incident scan (pushes) and C8, the revert
 pull request (ADR-041), when it is configured.
 
 Log lines carry IDs and outcomes, never message text or a token. C8's own lines (a pull request

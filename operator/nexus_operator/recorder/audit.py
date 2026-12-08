@@ -1,4 +1,15 @@
-"""The Audit-Id client wrapper (spec §14, §27; M2-5 spike).
+"""HTTP client for the operator's mutating requests that keeps the API server's
+Audit-Id.
+
+What:       AuditedClient sends a request with the in-cluster token and returns
+            status, body and the Audit-Id header. It does not raise on a 4xx (a
+            denial is an outcome to record); only transport errors raise.
+Called by:  mutations.py (Mutations); built at startup by main.py
+            (AuditedClient.create).
+Calls:      the Kubernetes API server; kube.py (Credentials, USER_AGENT).
+Flow:       mutations.py → audit.py → API server → ApiResult(status, Audit-Id)
+
+The Audit-Id client wrapper (spec §14, §27; M2-5 spike).
 
 The operator's mutating requests go through here so that the API server's `Audit-Id` response
 header is captured with the status. The Flight Recorder stores it in `actions.audit_id`, and

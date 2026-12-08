@@ -1,3 +1,15 @@
+# Helm values that send the NEXUS alerts from Alertmanager to Telegram.
+#
+# What:      Restates Alertmanager's route and receivers with one change: the
+#            nexus_target route goes to a Telegram receiver. Token and chat ID come
+#            from Secret monitoring/alertmanager-telegram.
+# Called by: Helm, when Argo CD renders kube-prometheus-stack for the observability
+#            app (second valueFiles entry).
+# Reads:     Secret monitoring/alertmanager-telegram (keys token, chat_id; made
+#            outside Git).
+# Flow:      alert fires → Alertmanager route → Telegram receiver → chat
+# Deployed:  by the Argo CD "observability" app (Helm values).
+#
 # The NEXUS alerts to Telegram (ADR-040 decision 12; D9). Enabled: the `observability` Application
 # lists this file after kube-prometheus-stack-values.yaml. Both the bot's token and the chat ID come
 # from the Secret monitoring/alertmanager-telegram (keys `token` and `chat_id`), created outside Git

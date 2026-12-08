@@ -1,4 +1,16 @@
-"""The Evidence Redactor (spec §4, §16; Q1): scrub secrets and personal data from the bundle.
+"""Evidence Redactor: replaces secrets and personal data in a bundle with
+[REDACTED:<class>].
+
+What:       Scans every string in the bundle (any depth) with broad GitLeaks-style
+            patterns, replaces matches, and counts them per class. Runs in linear
+            time. unredacted() is the second-pass check.
+Called by:  act.py (redact_bundle, before the bundle is hashed, stored or sent),
+            reasoner_client.py (unredacted check); harness (operator_lib.py).
+Calls:      nothing (re only).
+Flow:       evidence.py bundle → redact.py → Flight Recorder / Rules Engine /
+            Reasoner
+
+The Evidence Redactor (spec §4, §16; Q1): scrub secrets and personal data from the bundle.
 
 Runs in the operator on the whole bundle BEFORE it is hashed, stored in the Flight Recorder,
 handed to the Rules Engine or sent anywhere: nothing downstream ever holds an unredacted value.

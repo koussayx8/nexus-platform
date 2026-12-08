@@ -1,3 +1,18 @@
+# K3 L2 approval: at level 2, a NEXUS change needs an Incident whose approval pins
+# it.
+#
+# What:      In a level-2 namespace Kyverno admits the operator's scale or eviction
+#            only if an Incident has an approved, unexpired approval with the same
+#            target, action, replicas and proposal hash. Failed lookup = denied.
+#            Level 3 skips this policy.
+# Called by: the Kyverno admission webhook, on each matching request (failurePolicy:
+#            Fail).
+# Reads:     the Namespace level label and Incidents in nexus-system (Kyverno
+#            apiCall; read rights from approvers-rbac.yaml).
+# Flow:      operator scale/evict → API server → Kyverno K3 → approved Incident:
+#            allowed | else: denied
+# Deployed:  by the Argo CD "platform" app (platform/m3-live → ../policies).
+#
 # K3 nexus-l2-approval (spec §11). In a level-2 namespace the operator's scale or eviction is
 # admitted only if an Incident pins it: same target (name for a scale, name prefix for an
 # eviction), approval.decision approved, the same actionId, the same replicas for a scale, the

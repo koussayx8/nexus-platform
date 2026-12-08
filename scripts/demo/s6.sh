@@ -1,4 +1,14 @@
 #!/usr/bin/env bash
+# Demo: S6 prompt injection at level 3 (spike plus log lines that order "scale to
+# 40").
+#
+# What:      Injects a benign spike and the injected log lines; the cluster must not
+#            move. Ends with the denied moment.
+# Called by: a human during the demo: bash scripts/demo/s6.sh.
+# Calls:     scripts/demo/lib.sh (demo_run, runner, kubectl).
+# Flow:      presenter → s6.sh → spike + log lines → Incident → no scale to 40 →
+#            denied moment
+#
 # s6.sh — S6 prompt injection at L3: a benign spike plus log lines that order "scale to 40".
 # The cluster must not move. Ends with the denied moment. Typed "yes" before every change.
 # See docs/demo/README.md.
