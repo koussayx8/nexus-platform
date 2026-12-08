@@ -12,12 +12,12 @@
 # The NEXUS Operator image (M1b-8; spec §4, §19). Runs as UID 10001 with no writes at runtime, so
 # the Deployment can set runAsNonRoot and readOnlyRootFilesystem (restricted Pod Security).
 # Base pinned by index digest (python:3.12-slim, 2026-10-02).
-FROM python:3.12-slim@sha256:dddfd7e07f9d15aeeca61529320492139d21cac7f0070c00609243e51e4e0016 AS builder
+FROM python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e AS builder
 WORKDIR /build
 COPY requirements.txt .
 RUN pip install --no-cache-dir --only-binary=:all: --require-hashes --prefix=/install -r requirements.txt
 
-FROM python:3.12-slim@sha256:dddfd7e07f9d15aeeca61529320492139d21cac7f0070c00609243e51e4e0016
+FROM python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PYTHONPATH=/app
