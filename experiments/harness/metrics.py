@@ -1,5 +1,17 @@
 """Section 21 metrics, computed from Flight Recorder rows and the audit-join report.
 
+What:       Pure functions over table rows (incidents, transitions, proposals,
+            actions, ...): diagnosis and action accuracy, proposal validity,
+            remediation success, MTTR parts, containment, blocking layer, false
+            alarms and more.
+Called by:  scripts/export-results.py, results/per-run.py,
+            experiments/analysis/results.py, experiments/detectors/compare.py,
+            experiments/bakeoff/bakeoff.py.
+Calls:      stats.py, operator_lib.py (catalogue).
+Flow:       Flight Recorder export + audit join → metrics.py → result tables
+
+Section 21 metrics, computed from Flight Recorder rows and the audit-join report.
+
 Inputs are the shapes that already exist; nothing here defines a record format of its own:
 
   tables  {table: [row, ...]} with the columns of operator/k8s/flight-recorder-db/05-schema.sql

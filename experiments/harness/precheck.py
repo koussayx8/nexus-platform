@@ -1,4 +1,17 @@
-"""Pre-checks before a run (spec §20 "Reset and pre-checks", §25; TASKS.md M4; ADR-024). Stdlib only.
+"""Read-only pre-checks before a run: clean baseline, quiet alerts, healthy services.
+
+What:       Checks the Prometheus Z-score baseline, node load, no firing alerts,
+            sample-api pods, kill switch and namespace levels, Locust traffic,
+            Reasoner /healthz, Flight Recorder and the audit log. All must hold,
+            waited for up to a cap. Changes nothing.
+Called by:  batch.py (before each run), gate.py (manual runs);
+            scripts/export-results.py imports _bare_hash.
+Calls:      Prometheus HTTP API, kubectl (get, get --raw), Locust and Reasoner HTTP
+            endpoints, file stat of the audit log.
+Flow:       batch.py / gate.py → precheck.py → all pass: run | fail: wait, then
+            refuse the run
+
+Pre-checks before a run (spec §20 "Reset and pre-checks", §25; TASKS.md M4; ADR-024). Stdlib only.
 
 Implemented here, all of which must hold, waited for at most the cap (20 min by the spec). Every
 check is READ-ONLY (get / get --raw / GET / stat); none changes anything:

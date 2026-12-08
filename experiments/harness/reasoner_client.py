@@ -1,4 +1,16 @@
-"""Reasoner Client for the harness (spec sections 4, 16): one HTTP call, 30 s timeout, no retry,
+"""Harness Reasoner client: one HTTP call, 30 s timeout, proposal/v1 check, R1
+fallback.
+
+What:       Sends an already-redacted bundle to the Reasoner, refuses any other,
+            validates the answer as proposal/v1, and falls back to the Rules Engine
+            once on failure. For the offline replay (phase B).
+Called by:  not called in-repo outside its tests (entry point: propose() and
+            propose_with_fallback()).
+Calls:      the Reasoner /v1/propose endpoint, operator_lib.py (proposal, rules,
+            catalogue).
+Flow:       redacted bundle → reasoner_client.py → Reasoner → proposal | fail: R1
+
+Reasoner Client for the harness (spec sections 4, 16): one HTTP call, 30 s timeout, no retry,
 proposal/v1 validation. Used by the offline replay (phase B).
 
 It receives a bundle the operator already redacted (Q1) and refuses any other. Redaction,

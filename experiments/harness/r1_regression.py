@@ -1,4 +1,16 @@
-"""R1 regression for ADR-039: the rules module at a base commit against the current one.
+"""R1 regression: runs the rules module at a base commit and now on the same corpus.
+
+What:       build turns read-only captures (Prometheus, Flight Recorder) into a
+            corpus of bundles; run loads rules.py from a base commit (git show) and
+            from the working tree and compares their proposals; check verifies the
+            committed result.
+Called by:  not called in-repo (entry point: python -m
+            experiments.harness.r1_regression build / run / check, by hand).
+Calls:      operator_lib.py (rules), git show, capture files on disk.
+Flow:       captures → build → corpus → run (base vs current rules) → report →
+            check
+
+R1 regression for ADR-039: the rules module at a base commit against the current one.
 
     python -m experiments.harness.r1_regression build --prom DIR --fr DIR [--out CORPUS]
     python -m experiments.harness.r1_regression run [--base SHA] [--corpus CORPUS] [--out-dir DIR]

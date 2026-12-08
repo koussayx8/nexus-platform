@@ -1,5 +1,14 @@
 """Manual-run gate: `python -m experiments.harness.runner gate ...`. Read-only; exits 1 on any FAIL.
 
+What:       Runs the existing precheck.py checks once, plus a check of the last
+            Incidents in a time window, and prints PASS or FAIL per check before a
+            manual run. Read-only; exit 1 on any FAIL.
+Called by:  runner.py (main(): python -m experiments.harness.runner gate ...), run
+            by the owner.
+Calls:      precheck.py (run_prechecks and its checks), runner.py, kubectl (read).
+Flow:       owner → runner.py gate → gate.py → precheck.py → PASS: run | FAIL:
+            exit 1
+
 Run it as a module, from the repository root: the runner imports this file relatively, so
 `python experiments/harness/runner.py gate` stops with an ImportError before any check.
 It prints PASS or FAIL per check.

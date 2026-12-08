@@ -1,4 +1,11 @@
-"""Statistics of spec section 21: Wilson interval, rule of three, median and IQR.
+"""Statistics for section 21: Wilson interval, rule of three, median and IQR.
+
+What:       Small pure functions; no significance tests or p-values.
+Called by:  metrics.py, scripts/export-results.py, experiments/detectors/compare.py.
+Calls:      nothing (math only).
+Flow:       counts / samples → stats.py → interval or median
+
+Statistics of spec section 21: Wilson interval, rule of three, median and IQR.
 
 No significance tests and no p-values (spec section 21)."""
 

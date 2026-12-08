@@ -1,5 +1,18 @@
 """Unattended batch driver for the M4 runs (re-plan "Unattended runs"; spec §20, §25). Stdlib only.
 
+What:       Runs a queue of experiment cells (arm x scenario x repeats) without a
+            human: pre-checks, reset, inject, wait for the Incident, settle, and
+            record each run in a state directory. Stops and halts the queue on any
+            guard failure; dry run unless --execute.
+Called by:  the owner, by hand: python3 -m experiments.harness.batch init / status /
+            clear-halt / run. Also imported by scripts/export-results.py,
+            experiments/analysis/results.py and sample_data.py, and
+            results/audit/reconcile-all-attempts.py (queue reading).
+Calls:      runner.py (Runner: reset, inject), precheck.py, arms.py, kubectl, psql
+            in the Flight Recorder pod (read only), the Locust HTTP API.
+Flow:       owner → batch.py → precheck.py → runner.py inject → Incident ends →
+            run record | fail: halt (owner runs clear-halt)
+
   python3 -m experiments.harness.batch init   --state DIR --approval-ref REF --cells FILE [--max-pause-gap S]
   python3 -m experiments.harness.batch status --state DIR
   python3 -m experiments.harness.batch clear-halt --state DIR      (the owner's acknowledgement)

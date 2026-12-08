@@ -1,4 +1,14 @@
-"""The harness reuses the operator's own modules; it keeps no second copy of them.
+"""Imports the operator's own modules for the harness (no second copy).
+
+What:       Puts operator/ on sys.path and imports nexus_operator redact, proposal,
+            catalogue, rules and model, so the harness uses the same code as the
+            operator.
+Called by:  batch.py, gate.py, metrics.py, rag.py, r1_regression.py,
+            reasoner_client.py; copied into the reasoner image (reasoner/Dockerfile).
+Calls:      operator/nexus_operator/{redact,proposal,catalogue,rules,model}.py.
+Flow:       harness module → operator_lib.py → nexus_operator module
+
+The harness reuses the operator's own modules; it keeps no second copy of them.
 
   nexus_operator.redact     the Evidence Redactor (Q1: the operator redacts, the harness receives)
   nexus_operator.proposal   proposal/v1 validation and the canonical hash

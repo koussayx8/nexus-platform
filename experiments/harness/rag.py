@@ -1,4 +1,15 @@
-"""Runbook lint and index build (spec section 15, phases 1 to 3). Standard library only.
+"""Runbook lint, index build and retrieval evaluation (CLI).
+
+What:       lint checks runbook front matter, ids and sections (optionally only
+            changes since a git base); index builds the BM25 artifact; eval scores
+            retrieval against experiments/retrieval/queries.json.
+Called by:  Makefile targets; .github/workflows/reasoner.yml and harness.yml
+            (lint, index); reasoner/Dockerfile (index build stage).
+Calls:      bm25.py, operator_lib.py (catalogue), git show, runbooks/*.md.
+Writes:     build/index (index) and experiments/retrieval/results.json (eval --write).
+Flow:       runbooks/ → rag.py lint → index → reasoner image | fail: lint exit 1
+
+Runbook lint and index build (spec section 15, phases 1 to 3). Standard library only.
 
     python -m experiments.harness.rag lint  [--base <git rev>] [runbooks/]
     python -m experiments.harness.rag index [--out build/index] [runbooks/]
