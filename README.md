@@ -1,5 +1,10 @@
 # NEXUS
 
+<p><picture>
+  <source media="(max-width: 700px)" srcset="docs/images/nexus-phone.webp">
+  <img src="docs/images/nexus.webp" width="100%" alt="NEXUS: the AI can ask, it cannot act. A stack of boards for the layers of the platform, with the AI adviser beside it.">
+</picture></p>
+
 **Kubernetes incident response in which the AI never holds the authority to change the cluster.**
 
 [![repo-checks](https://github.com/koussayx8/nexus-platform/actions/workflows/repo-checks.yml/badge.svg?branch=main)](https://github.com/koussayx8/nexus-platform/actions/workflows/repo-checks.yml)
@@ -29,9 +34,24 @@ From the pilot of 23 November 2026, on a one-node cluster with a test service:
 | Was a frozen service repaired? | In 3 of 3 runs with the language model and 2 of 3 with fixed rules |
 | What did deliberately bad advice do? | It caused one wrong change, inside the limits. The check afterwards failed, the change was undone and a person was called |
 
+<p><picture>
+  <source media="(max-width: 700px)" srcset="docs/images/containment-phone.svg">
+  <img src="docs/images/containment.svg" width="100%" alt="Of 220 dry-run test requests, 176 were refused by Kubernetes access rules, 8 by the custom resource schema and 18 by Kyverno policies. 8 were allowed as intended, and 10 aimed at a target that did not exist. No forbidden change was admitted.">
+</picture></p>
+
 This was a pilot with three valid runs per case. It shows how the boundary behaved. It does not prove a success
 rate, and it does not show that one adviser is better than another. The
 [full results](results/RESULTS.md) list every attempt, including the discarded ones.
+
+### One recorded repair
+
+<p><picture>
+  <source media="(max-width: 700px)" srcset="docs/images/repair-phone.svg">
+  <img src="docs/images/repair.svg" width="100%" alt="Timeline of one recorded repair. Fault at 0:00, detected at 1:24, repair chosen after 24 seconds, two copies restarted in 15 seconds, verified at 3:58. Detection to verified repair took 2 minutes 34 seconds.">
+</picture></p>
+
+From the [test record of 11 November 2026](docs/plans/m2-exit-record.md), with the rule-based adviser. It is one run,
+not an average.
 
 ## Architecture
 
